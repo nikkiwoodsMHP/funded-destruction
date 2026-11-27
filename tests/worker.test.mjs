@@ -104,3 +104,23 @@ test('catalog counts environmental enforcement and relationships only with appro
  assert(observed.some(sql=>sql.includes("f.category='Environmental enforcement'")&&sql.includes("f.review_status='approved'")&&sql.includes("s.status='approved'")));
  assert(observed.some(sql=>sql.includes("r.review_status='approved'")&&sql.includes("s.status='approved'")));
 });
+
+test('production lockdown redirects homepage to established public website',async()=>{
+ const locked={...env,PUBLIC_SITE_LOCKDOWN:'true'};
+ const response=await call('/',{},locked);
+ assert.equal(response.status,302);
+ assert.equal(response.headers.get('location'),'https://fundeddestruction.netlify.app/');
+});
+test('production lockdown denies public research, API and submission endpoints',async()=>{
+ const locked={...env,PUBLIC_SITE_LOCKDOWN:'true'};
+ for(const path of ['/follow-the-money/','/api/health','/api/companies','/api/reports','/api/research/overview']){
+  const options=path==='/api/reports'?{method:'POST',headers:{'content-type':'application/json'},body:'{}'}:{};
+  const response=await call(path,options,locked);
+  assert.equal(response.status,404,`Expected ${path} to remain private under lockdown`);
+ }
+});
+test('production lockdown never bypasses private editor authentication',async()=>{
+ const locked={...env,PUBLIC_SITE_LOCKDOWN:'true'};
+ const response=await call('/editor/',{},locked);
+ assert.equal(response.status,401);
+});
