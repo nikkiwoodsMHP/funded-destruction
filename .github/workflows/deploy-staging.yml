@@ -1,0 +1,27 @@
+name: Deploy isolated Funded Destruction staging
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DEPLOY STAGING to deploy only the isolated staging Worker'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  staging:
+    if: ${{ inputs.confirm == 'DEPLOY STAGING' }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:launch
+      - name: Deploy staging, never production
+        run: npm run deploy:staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
