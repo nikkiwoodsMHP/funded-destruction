@@ -1,6 +1,6 @@
 # Funded Destruction — guarded public launch plan
 
-Status: **NOT READY TO CUT OVER** (audit updated 2026-11-27). Preserve current public site until editorial, security and technical approvals are complete.
+Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Preserve current public site until editorial, security and technical approvals are complete.
 
 ## What is actually deployed
 
@@ -16,17 +16,20 @@ Status: **NOT READY TO CUT OVER** (audit updated 2026-11-27). Preserve current p
 - [ ] Confirm who approves changing the main domain and which legacy AEMS/ecocide material must remain prominent. Keep ecocide advocacy distinct from case findings and financial research.
 - [ ] Capture all existing main-domain pages and outbound links; produce redirects or retained pages before cutover.
 - [ ] Verify DNS, Cloudflare zone status, Worker routes/custom domains, and whether the apex domain is currently proxied/redirected. Do not change DNS until launch readiness tests pass.
-- [ ] Verify real, monitored contact mailbox, media enquiries contact, and corrections/editorial policy.
+- [x] Remove proposed/unverified email calls to action; add draft editorial standards and privacy disclosure pages.
+- [ ] Verify a real, monitored contact mailbox and approve the draft editorial/corrections and privacy policies before publication.
 - [ ] Conduct legal/source review of case files, attributions, evidentiary claims, case descriptions, accusations, and updated sources.
 - [ ] Complete navigational review on mobile and desktop, accessibility checks, and clear links to legal/privacy/corrections pages.
 
 ## Phase 2 — Protected staging validation (no public cutover)
 
-- [ ] Create a separate **staging-only** Worker route/environment; preserve `PUBLIC_SITE_LOCKDOWN` on the production-linked Worker.
+- [x] Create a separate staging-only Worker configuration (`wrangler.staging.jsonc`) and a manually triggered deployment workflow (`.github/workflows/deploy-staging.yml`), preserving `PUBLIC_SITE_LOCKDOWN` on the current Worker.
+- [ ] Connect Cloudflare in the browser or provide configured GitHub Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` so the isolated staging Worker can actually be deployed. The browser connection required sign-in as of 2026-11-30.
 - [ ] Confirm D1 `FD_DB` binding, schema and approved source-linked research totals in staging. Run `/api/health`, `/api/research/overview`, `/api/companies`, and sample profile lookups on staging only.
 - [ ] Reconcile/import `research/corporate-relationships-2025-2026.sql` through authenticated Wrangler D1 access, not through a public HTTP seed endpoint. Query counts afterward.
 - [ ] Regression-test read-only research queries and authentication for `/editor/` and editorial API.
-- [ ] Keep `INTAKE_ENABLED=false`; do not imply that public submissions are accepted. Either publish an honest “opening later” notice or hide submission calls to action.
+- [x] Keep `INTAKE_ENABLED=false`; change buttons and status messages to say reporting is closed and remove the broken newsletter form from the staged homepage.
+- [ ] Build and verify an actual email signup workflow and consent/retention policy before enabling newsletter registration.
 - [ ] Build and test a sitemap with only approved public URLs; do not add staging/secret URLs.
 - [ ] In the staged-to-public copy only, update page metadata and robots rules for indexing after the cutover is approved.
 
