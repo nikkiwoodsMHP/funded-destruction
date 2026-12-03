@@ -25,8 +25,8 @@ Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Prese
 
 - [x] Create a separate staging-only Worker configuration (`wrangler.staging.jsonc`) and a manually triggered deployment workflow (`.github/workflows/deploy-staging.yml`), preserving `PUBLIC_SITE_LOCKDOWN` on the current Worker.
 - [ ] Connect Cloudflare in the browser or provide configured GitHub Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` so the isolated staging Worker can actually be deployed. The browser connection required sign-in as of 2026-11-30.
-- [ ] Confirm D1 `FD_DB` binding, schema and approved source-linked research totals in staging. Run `/api/health`, `/api/research/overview`, `/api/companies`, and sample profile lookups on staging only.
-- [ ] Reconcile/import `research/corporate-relationships-2025-2026.sql` through authenticated Wrangler D1 access, not through a public HTTP seed endpoint. Query counts afterward.
+- [x] Confirmed D1 `FD_DB` binding, schema, and source-approved research totals in isolated staging Worker (`https://funded-destruction.fundeddestruction-com.workers.dev/`). `/api/health`, `/api/research/overview`, `/api/companies`, and Amazon, Walmart and Coca-Cola profile lookups passed on 2026-12-03.
+- [x] Imported `research/corporate-relationships-2025-2026.sql` through authenticated Cloudflare D1 console, not via a public HTTP seed endpoint; verified staging API on 2026-12-03: 6 companies, 10 approved financial records, 3 EPA enforcement records, 5 approved relationships (Amazon 2, Coca-Cola 1, Walmart 2).
 - [ ] Regression-test read-only research queries and authentication for `/editor/` and editorial API.
 - [x] Keep `INTAKE_ENABLED=false`; change buttons and status messages to say reporting is closed and remove the broken newsletter form from the staged homepage.
 - [ ] Build and verify an actual email signup workflow and consent/retention policy before enabling newsletter registration.
