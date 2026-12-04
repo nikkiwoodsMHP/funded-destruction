@@ -35,8 +35,12 @@ def main():
         if not page.is_file():
             raise FileNotFoundError(f"Approved page missing: {rel}")
         html = page.read_text()
-        old = '<meta name="robots" content="noindex,nofollow">'
-        if old not in html:
+        old_tags = (
+            '<meta name="robots" content="noindex,nofollow">',
+            '<meta name="robots" content="noindex,nofollow"/>',
+        )
+        old = next((tag for tag in old_tags if tag in html), None)
+        if old is None:
             raise ValueError(f"Expected staging noindex tag missing in {rel}")
         html = html.replace(old, '<meta name="robots" content="index,follow">', 1)
         canonical = f'<link rel="canonical" href="{escape(DOMAIN+route, quote=True)}">'
