@@ -1,6 +1,6 @@
 # Funded Destruction — guarded public launch plan
 
-Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Preserve current public site until editorial, security and technical approvals are complete.
+Status: **NOT READY TO CUT OVER** (verified 2026-12-04). Preserve current public site until editorial, security and technical approvals are complete.
 
 ## What is actually deployed
 
@@ -15,7 +15,7 @@ Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Prese
 
 - [ ] Confirm who approves changing the main domain and which legacy AEMS/ecocide material must remain prominent. Keep ecocide advocacy distinct from case findings and financial research.
 - [ ] Capture all existing main-domain pages and outbound links; produce redirects or retained pages before cutover.
-- [ ] Verify DNS, Cloudflare zone status, Worker routes/custom domains, and whether the apex domain is currently proxied/redirected. Do not change DNS until launch readiness tests pass.
+- [x] Inspected the Funded Destruction Cloudflare account on 2026-12-04: **no active DNS zone for `fundeddestruction.com`**, no Worker custom domain, and no Worker routes. Existing apex domain still serves the older Netlify site (confirmed by public fetch).\n- [ ] Obtain current registrar and authoritative DNS inventory (A/AAAA/CNAME, MX, TXT/SPF/DKIM/DMARC, verification, CAA, and any other subdomains) before creating a Cloudflare zone and changing nameservers. Domain transfer/cutover is NOT authorized by this checklist.
 - [x] Remove proposed/unverified email calls to action; add draft editorial standards and privacy disclosure pages.
 - [ ] Verify a real, monitored contact mailbox and approve the draft editorial/corrections and privacy policies before publication.
 - [ ] Conduct legal/source review of case files, attributions, evidentiary claims, case descriptions, accusations, and updated sources.
@@ -30,8 +30,8 @@ Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Prese
 - [ ] Regression-test read-only research queries and authentication for `/editor/` and editorial API.
 - [x] Keep `INTAKE_ENABLED=false`; change buttons and status messages to say reporting is closed and remove the broken newsletter form from the staged homepage.
 - [ ] Build and verify an actual email signup workflow and consent/retention policy before enabling newsletter registration.
-- [ ] Build and test a sitemap with only approved public URLs; do not add staging/secret URLs.
-- [ ] In the staged-to-public copy only, update page metadata and robots rules for indexing after the cutover is approved.
+- [x] Added `scripts/prepare_public_release.py` to generate a **separate approval-gated release copy** with `sitemap.xml`, `robots.txt`, canonical metadata and public index directives for eight approved-route candidates. Current staging keeps its `noindex` and `Disallow: /` rules.\n- [ ] Execute and test the release preparation script only after final editorial approval and domain/routing readiness. Confirm all eight page candidates are cleared for publication; remove any unsupported candidates.
+- [x] Fixed Follow the Money navigation/footer: local home route and editorial/privacy links; status correctly says public submissions are closed.\n- [ ] Production-only release metadata/indexing is prepared but NOT activated. Confirm canonical/robots/sitemap responses on the final custom domain after approved cutover.
 
 ## Phase 3 — Publication decision and rollback
 
@@ -47,3 +47,4 @@ Status: **NOT READY TO CUT OVER** (launch preparation updated 2026-11-30). Prese
 `npm run check`, `npm test`, and `python3 scripts/check_database.py` must pass on the launch commit. Tests explicitly assert lockdown behavior, protected editors, approved-only data, and disabled submission intake.
 
 Do not treat a passing GitHub workflow as proof that Cloudflare deployed the new commit. Verify the live hostname separately.
+\n## 2026-12-04 public-domain and SEO preflight\n\n- Cloudflare account ID `9d2ee47cf2c23662442e5f14f6f2cc0f` hosts the research Workers and D1 but **does not host the `fundeddestruction.com` DNS zone**. Creating the zone alone does not reroute the public website; altering the registrar's nameservers or its existing DNS records can affect the website and email. Do not proceed until the complete authoritative DNS inventory has been reviewed and preserved.\n- `funded-destruction.fundeddestruction-com.workers.dev` is the working research staging app. No custom domain is configured.\n- `fundeddestruction.com` continues serving the original AEMS/Netlify project; preserving its historic ecocide content is an explicit requirement of the replacement content review.\n- The approval-gated SEO release generator modifies only `dist/public-release`; it must not be run as part of the staging build and must not be used until the public site's source material and disclosures pass editorial review.\n- Source links in the main case directory were spot-checked (VA, UNCC, UNEP, NASA, IAEA, NOAA, Stop Ecocide and conservation sources). Link accessibility is not a substitute for claim-level editorial verification.\n
