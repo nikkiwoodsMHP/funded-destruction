@@ -59,3 +59,12 @@ Do not treat a passing GitHub workflow as proof that Cloudflare deployed the new
 - [ ] **Only after all preflight gates pass**, update registrar nameservers to Cloudflare's assigned pair, verify delegated DNS and unchanged existing site, then attach the approved production Worker to the main domain and verify redirects, HTTPS, research functions, sitemap and SEO.
 - [ ] Do not change registrar nameservers or Worker custom-domain routing based solely on this record of completion. Prepare rollback from authoritative GoDaddy record export first.
 
+
+## 2026-12-10 authenticated GoDaddy verification
+
+- [x] Verified that the saved GoDaddy session actually accesses the authenticated Domain Control Center despite the external profile label saying "Captured."
+- [x] Inspected the full `fundeddestruction.com` GoDaddy DNS zone (nine entries including NS and SOA system entries). Existing non-system records: two apex A records to `15.197.225.128` and `3.33.251.168`; `www` CNAME to apex; `_domainconnect` CNAME to `_domainconnect.gd.domaincontrol.com`; apex Google site verification TXT; `_dmarc` TXT.
+- [x] Verified no MX, AAAA or SRV records in GoDaddy's DNS zone. Domain auto-renew is on.
+- [x] Confirmed GoDaddy-managed **domain forwarding** from `fundeddestruction.com` to the original Netlify website. This forwarding is a configuration feature in addition to DNS and **will not automatically transfer to Cloudflare**. Plan the replacement origin/redirects before changing nameservers; the absence of MX records does not eliminate need to protect web access and subdomains.
+- [x] GoDaddy nameservers are still `ns39.domaincontrol.com`, `ns40.domaincontrol.com`. No changes were made.
+- [ ] Before cutover, determine publication strategy for the original campaign and approved replacement and verify working origin behavior on `fundeddestruction.com` and `www`, including redirects and certificates. Do not switch nameservers until the replacement destination and rollback path are approved.
