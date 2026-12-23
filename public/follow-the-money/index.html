@@ -44,7 +44,7 @@ const companies=[{name:"McDonald's",initials:"M",category:"Restaurants"},{name:"
 companies[0].slug='mcdonalds';let activeCompany=companies[0]; let currentTab="Financial disclosures";let watch=[];try{watch=JSON.parse(localStorage.getItem("ftm-watch-v1")||"[]");if(!Array.isArray(watch))watch=[]}catch{watch=[]}
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTime);window.toastTime=setTimeout(()=>$('toast').classList.remove('show'),2800)}
-function navigate(view){document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===view));$('crumb').textContent=({home:'Discover',profile:'Company profile',trace:'Trace My Dollar',watch:'My Watchlist',sources:'Data & Sources'})[view];window.scrollTo({top:0,behavior:'smooth'});if(view==='watch')renderWatch();if(view==='trace'){renderTrace();if(!traceData()&&activeCompany.slug==='mcdonalds')loadVerifiedProfile()}}
+function navigate(view){if((view==='profile'||view==='trace')&&!companies.length){notify('No approved company profile is currently available.');return;}document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===view));$('crumb').textContent=({home:'Discover',profile:'Company profile',trace:'Trace My Dollar',watch:'My Watchlist',sources:'Data & Sources'})[view];window.scrollTo({top:0,behavior:'smooth'});if(view==='watch')renderWatch();if(view==='trace'){renderTrace();if(!traceData()&&activeCompany.slug==='mcdonalds')loadVerifiedProfile()}}
 document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.view)));
 function matchingCompanies(query=''){
  const mode=$('company-research-filter')?.value||'all';
@@ -57,25 +57,25 @@ function matchingCompanies(query=''){
 function renderCompanies(query=''){
  const mode=$('company-research-filter')?.value||'all';
  const matches=matchingCompanies(query);
- $('companycount').textContent=matches.length+' company profile'+(matches.length===1?'':'s')+(window.fdCatalogLoaded?' · live D1 research':' · loading database');
+ $('companycount').textContent=matches.length+' company profile'+(matches.length===1?'':'s')+(window.fdCatalogLoaded?' · live D1 research':window.fdCatalogUnavailable?' · offline design preview':' · loading database');
  const desc=$('research-filter-description');if(desc)desc.textContent=mode==='relationships'?'Showing documented, source-linked entity relationships':mode==='enforcement'?'Showing EPA enforcement records with approved sources':'Showing all companies with available research';
  $('company-grid').innerHTML=matches.length?matches.map(c=>{
   const count=Number(c.approved_records||0),relations=Number(c.approved_relationships||0),enforcement=Number(c.approved_enforcement_records||0);
   const caption=count>0?count+' approved source-linked record'+(count===1?'':'s'):'No approved financial records yet';
   const labels=[relations?relations+' documented relationship'+(relations===1?'':'s'):'',enforcement?enforcement+' historical EPA case'+(enforcement===1?'':'s'):''].filter(Boolean).join(' · ');
-  const label=count>0?'SOURCED RESEARCH':'RESEARCH PENDING';
+  const label=count>0||relations>0?'SOURCED RESEARCH':'RESEARCH PENDING';
   return `<div class="card"><div class="logo">${escapeHtml(c.initials||c.name.slice(0,1))}</div><strong>${escapeHtml(c.name)}</strong><p>${escapeHtml(c.category||'Sector not specified')}<br>${escapeHtml(caption)}${labels?'<br><b>'+escapeHtml(labels)+'</b>':''}</p><div class="cardfoot"><span class="pill">${label}</span><button class="ghost company-link" data-company="${escapeHtml(c.name)}">Explore ↗</button></div>${relations?'<button class="ghost company-trace" data-company="'+escapeHtml(c.name)+'" style="margin-top:10px">Explore evidence network ↗</button>':''}</div>`;
  }).join(''):`<div class="card" style="grid-column:1/-1"><strong>No matching companies</strong><p>Try another research category. Only approved and source-linked records appear in these filters.</p></div>`;
  document.querySelectorAll('.company-link').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)));
  document.querySelectorAll('.company-trace').forEach(b=>b.addEventListener('click',()=>{openCompany(b.dataset.company);navigate('trace')}));
 }
 $('company-research-filter')?.addEventListener('change',()=>renderCompanies($('company-search').value));
-function openCompany(name){activeCompany=companies.find(c=>c.name===name)||companies[0];$('profile-name').textContent=activeCompany.name;currentTab='Financial disclosures';document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));renderProfile();navigate('profile')}
+function openCompany(name){const company=companies.find(c=>c.name===name);if(!company){notify('This company is not in the available directory.');return;}activeCompany=company;$('profile-name').textContent=activeCompany.name;currentTab='Financial disclosures';document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));renderProfile();navigate('profile')}
 function renderProfile(){$('watch-toggle').textContent=(watch.includes(activeCompany.name)?'★ Remove from watchlist':'☆ Add to watchlist');let content={"Financial disclosures":['Financial disclosures','Approved company-reported financial results and other financial-context records appear here. Revenue is not evidence of a political payment or environmental wrongdoing.'],"Political spending":['Political spending','Campaign contributions, lobbying expenditures, and political-action-committee records require entity-level source verification. An employee-funded PAC must not be presented as a corporation’s direct donation.'],"Environmental records":['Environmental records','Environmental compliance, enforcement actions, company statements, and investigative findings must be presented with jurisdiction and outcome clearly labeled.'],"Ownership":['Ownership and subsidiaries','The ownership network will distinguish legal parents, subsidiaries, brands, and investors. Ownership alone does not demonstrate a particular payment.'],"Sources & methodology":['Source register','Every published financial claim will have a source link, reporting period, entity match, and review status. Approved records and their source links appear below when available; unapproved claims are not displayed.']}[currentTab];$('profile-panel').innerHTML=`<div class="record"><div style="font-size:35px">⌕</div><h3>${content[0]}</h3><p>${content[1]}</p><span class="pill">VERIFICATION PENDING</span><div class="source-links" style="margin-top:19px"><a href="https://www.fec.gov/data/" target="_blank" rel="noopener">FEC data ↗</a><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC filings ↗</a><a href="https://echo.epa.gov/" target="_blank" rel="noopener">EPA ECHO ↗</a></div></div>`}
 document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>{currentTab=t.dataset.tab;document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('active',a===t));renderProfile()}));
 function saveWatch(){try{localStorage.setItem('ftm-watch-v1',JSON.stringify(watch))}catch{notify('This browser cannot save your watchlist')}}
 $('watch-toggle').addEventListener('click',()=>{if(watch.includes(activeCompany.name)){watch=watch.filter(x=>x!==activeCompany.name);notify('Removed from your watchlist')}else{watch.push(activeCompany.name);notify('Saved to your watchlist')}saveWatch();renderProfile()});
-function renderWatch(){$('watch-items').innerHTML=watch.length?watch.map(name=>`<div class="watch-row"><div><strong>${escapeHtml(name)}</strong><p>Saved locally · no alert service connected</p></div><button class="ghost watch-open" data-company="${escapeHtml(name)}">Open profile ↗</button></div>`).join(''):'<div class="empty">No saved companies yet. Explore a profile and select “Add to watchlist.”</div>';document.querySelectorAll('.watch-open').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)))}
+function renderWatch(){const visibleWatch=watch.filter(name=>companies.some(c=>c.name===name));$('watch-items').innerHTML=visibleWatch.length?visibleWatch.map(name=>`<div class="watch-row"><div><strong>${escapeHtml(name)}</strong><p>Saved locally · no alert service connected</p></div><button class="ghost watch-open" data-company="${escapeHtml(name)}">Open profile ↗</button></div>`).join(''):'<div class="empty">No saved companies yet. Explore a profile and select “Add to watchlist.”</div>';document.querySelectorAll('.watch-open').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)))}
 function renderTrace(){$('trace-heading').textContent='Tracing: '+activeCompany.name}
 $('trace-change').addEventListener('click',()=>navigate('home'));
 $('searchform').addEventListener('submit',e=>{
@@ -127,7 +127,7 @@ function displayVerifiedRecords(data){
 }
 async function loadVerifiedProfile(){
  const id=++profileRequest;const slug=activeCompany.slug;if(!slug)return;
- try{const response=await fetch('/api/companies/'+encodeURIComponent(slug),{headers:{Accept:'application/json'}});let data=null;if(response.ok&&response.headers.get('content-type')?.includes('application/json')){try{const candidate=await response.json();if(candidate.company&&candidate.company.slug===slug)data=candidate}catch{}}if(!data&&slug==='mcdonalds'){const fallback=await fetch('/pilot-mcdonalds.json');if(!fallback.ok)return;data=await fallback.json()}if(!data)return;if(id!==profileRequest||activeCompany.slug!==slug)return;
+ try{const response=await fetch('/api/companies/'+encodeURIComponent(slug),{headers:{Accept:'application/json'}});let data=null;if(response.ok&&response.headers.get('content-type')?.includes('application/json')){try{const candidate=await response.json();if(candidate.company&&candidate.company.slug===slug)data=candidate}catch{}}if(!data&&slug==='mcdonalds'&&response.status!==404&&!window.fdCatalogLoaded){const fallback=await fetch('/pilot-mcdonalds.json');if(!fallback.ok)return;data=await fallback.json()}if(!data)return;if(id!==profileRequest||activeCompany.slug!==slug)return;
  remoteProfile=data;displayVerifiedRecords(data);if(document.getElementById('trace').classList.contains('active'))renderTrace();
  }catch{/* offline design preview remains usable */}
 }
@@ -276,7 +276,7 @@ if(activeCompany)refreshApprovedResearch();
   if(!response.ok)throw Error('Catalog unavailable');
   const json=await response.json();
   if(!Array.isArray(json.companies))throw Error('Invalid catalog');
-  const normalized=json.companies.filter(c=>c&&typeof c.name==='string'&&typeof c.slug==='string').map(c=>({
+  const normalized=json.companies.filter(c=>c&&typeof c.name==='string'&&typeof c.slug==='string'&&(Number(c.approved_records)>0||Number(c.approved_relationships)>0)).map(c=>({
    name:c.name,
    slug:c.slug,
    category:c.sector||'Sector unspecified',
@@ -285,16 +285,18 @@ if(activeCompany)refreshApprovedResearch();
    approved_relationships:Number(c.approved_relationships||0),
    approved_enforcement_records:Number(c.approved_enforcement_records||0)
   }));
-  if(normalized.length===0)return;
+  // An authoritative empty directory is valid, not a reason to restore static profiles.
   const currentSlug=activeCompany?.slug;
   companies.splice(0,companies.length,...normalized);
-  activeCompany=companies.find(c=>c.slug===currentSlug)||companies[0];
+  activeCompany=companies.find(c=>c.slug===currentSlug)||companies[0]||{slug:'',name:'No approved company'};
+  if(!companies.some(c=>c.slug===currentSlug)){remoteProfile=null;profileRequest++;if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home');}
   window.fdCatalogLoaded=true;
   window.fdRestoreDeepLink?.();
   renderCompanies(document.getElementById('company-search')?.value||'');
   renderWatch();
   if(document.getElementById('profile')?.classList.contains('active'))renderProfile();
  }catch(e){
+  window.fdCatalogUnavailable=true;
   const note=document.getElementById('companycount');
   if(note)note.textContent='Research preview · live directory unavailable';
  }

@@ -45,6 +45,16 @@ async function verifiedTurnstile(req,env,token){
  }catch{return false}
 }
 
+// Keep a company out of every public directory and direct lookup until at least
+// one financial record or relationship AND its original source are approved.
+const approvedCompany = `(EXISTS (
+ SELECT 1 FROM financial_records f JOIN sources s ON s.id=f.source_id
+ WHERE f.company_id=c.id AND f.review_status='approved' AND s.status='approved'
+) OR EXISTS (
+ SELECT 1 FROM relationships r JOIN sources s ON s.id=r.source_id
+ WHERE r.company_id=c.id AND r.review_status='approved' AND s.status='approved'
+))`;
+
 async function api(req,env,path,u){
 
 
@@ -72,18 +82,18 @@ async function api(req,env,path,u){
  }catch{return err("Database temporarily unavailable",503)}
  try{
  if(req.method==="GET"&&path==="/api/research/overview"){
-  const counts=await env.FD_DB.prepare("SELECT (SELECT COUNT(*) FROM companies) AS companies, (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id WHERE f.review_status='approved' AND s.status='approved') AS approved_financial_records, (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id WHERE f.category='Environmental enforcement' AND f.review_status='approved' AND s.status='approved') AS approved_enforcement_records, (SELECT COUNT(*) FROM relationships r JOIN sources s ON s.id=r.source_id WHERE r.review_status='approved' AND s.status='approved') AS approved_relationships").first();
+  const counts=await env.FD_DB.prepare(`SELECT (SELECT COUNT(*) FROM companies c WHERE ${approvedCompany}) AS companies, (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id WHERE f.review_status='approved' AND s.status='approved') AS approved_financial_records, (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id WHERE f.category='Environmental enforcement' AND f.review_status='approved' AND s.status='approved') AS approved_enforcement_records, (SELECT COUNT(*) FROM relationships r JOIN sources s ON s.id=r.source_id WHERE r.review_status='approved' AND s.status='approved') AS approved_relationships`).first();
   return out({counts,disclaimer:"Approved, source-linked records only. Database coverage is selective; inclusion is not an allegation and absence of a record is not proof of compliance."});
  }
  if(req.method==="GET"&&path==="/api/companies"){
   const q=clean(u.searchParams.get("q"),80);
   const catalogSQL="SELECT c.slug,c.name,c.sector,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.review_status='approved' AND s.status='approved') AS approved_records,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.category='Environmental enforcement' AND f.review_status='approved' AND s.status='approved') AS approved_enforcement_records,\n (SELECT COUNT(*) FROM relationships r JOIN sources s ON s.id=r.source_id\n WHERE r.company_id=c.id AND r.review_status='approved' AND s.status='approved') AS approved_relationships\n FROM companies c";
-  const rows=q?await env.FD_DB.prepare(catalogSQL+" WHERE c.name LIKE ? ORDER BY c.name LIMIT 100").bind("%"+q+"%").all():await env.FD_DB.prepare(catalogSQL+" ORDER BY c.name LIMIT 100").all();
+  const rows=q?await env.FD_DB.prepare(catalogSQL+" WHERE "+approvedCompany+" AND c.name LIKE ? ORDER BY c.name LIMIT 100").bind("%"+q+"%").all():await env.FD_DB.prepare(catalogSQL+" WHERE "+approvedCompany+" ORDER BY c.name LIMIT 100").all();
   return out({companies:rows.results,note:"Listing does not imply misconduct."});
  }
  const cm=path.match(/^\/api\/companies\/([a-z0-9-]+)\/?$/);
  if(req.method==="GET"&&cm){
-  const company=await env.FD_DB.prepare("SELECT * FROM companies WHERE slug=?").bind(cm[1]).first();
+  const company=await env.FD_DB.prepare("SELECT c.id,c.slug,c.name,c.sector,c.legal_entity_name,c.jurisdiction,c.created_at FROM companies c WHERE c.slug=? AND "+approvedCompany).bind(cm[1]).first();
   if(!company)return err("Company not found",404);
   const records=await env.FD_DB.prepare("SELECT f.category,f.record_type,f.description,f.recipient_name,f.amount,f.currency,f.period_start,f.period_end,f.evidence_level,s.title AS source_title,s.publisher,s.url AS source_url,s.publication_date FROM financial_records f JOIN sources s ON f.source_id=s.id WHERE f.company_id=? AND f.review_status='approved' AND s.status='approved' ORDER BY f.id DESC LIMIT 200").bind(company.id).all();
   const links=await env.FD_DB.prepare("SELECT r.target_name,r.relationship_type,r.description,s.url AS source_url FROM relationships r JOIN sources s ON r.source_id=s.id WHERE r.company_id=? AND r.review_status='approved' AND s.status='approved' LIMIT 200").bind(company.id).all();

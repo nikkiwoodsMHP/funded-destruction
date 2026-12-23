@@ -79,3 +79,38 @@ test('case library preserves all 11 items and existing category controls', () =>
   assert.equal((caseSearch('oil').match(/class="case-item"/g)||[]).length,3);
   assert.match(caseSearch('Ogoniland','Military & conflict'),/No matches found/);
 });
+
+test('live catalog replaces static defaults even when every row is unpublished',async()=>{
+ const code=slice(money,'(async function loadFundedDestructionCatalog()', '/* Read-only dashboard');
+ const loader=code.slice(0,code.indexOf('</script>'));
+ const companies=[{name:'Static fixture',slug:'static'}];
+ const context=vm.createContext({
+  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,
+  fetch:async()=>({ok:true,json:async()=>({companies:[
+   {name:'Unapproved fixture',slug:'unapproved',approved_records:0,approved_relationships:0}
+  ]})}),
+  document:{getElementById:()=>null},window:{}, renderCompanies(){},renderWatch(){},navigate(){},renderProfile(){}
+ });
+ await vm.runInContext(loader,context);
+ assert.equal(companies.length,0);
+ assert.equal(context.window.fdCatalogLoaded,true);
+ assert.equal(context.activeCompany.slug,'');
+});
+
+test('live catalog permits a relationship-only company and hides unapproved rows',async()=>{
+ const code=slice(money,'(async function loadFundedDestructionCatalog()', '/* Read-only dashboard');
+ const loader=code.slice(0,code.indexOf('</script>'));
+ const companies=[{name:'Static fixture',slug:'static'}];
+ const context=vm.createContext({
+  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,
+  fetch:async()=>({ok:true,json:async()=>({companies:[
+   {name:'Relationship fixture',slug:'relationship',approved_records:0,approved_relationships:1},
+   {name:'Unapproved fixture',slug:'draft',approved_records:0,approved_relationships:0}
+  ]})}),
+  document:{getElementById:()=>null},window:{}, renderCompanies(){},renderWatch(){},navigate(){},renderProfile(){}
+ });
+ await vm.runInContext(loader,context);
+ assert.equal(companies.length,1);
+ assert.equal(companies[0].slug,'relationship');
+ assert.equal(context.activeCompany.slug,'relationship');
+});
