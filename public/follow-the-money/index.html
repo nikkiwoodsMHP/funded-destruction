@@ -21,30 +21,42 @@
 <style>
 .intel-intro{margin-top:26px}.intel-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 23px}.intel-card{padding:18px;background:#fff;border:1px solid #dce5db;border-radius:14px}.intel-card h4{font:700 15px 'Space Grotesk';margin:0 0 8px}.intel-card p{font-size:12px;color:#55685b;line-height:1.65}.intel-card .intel-value{display:block;font:800 28px 'Space Grotesk';color:#294e35;margin:9px 0}.intel-card a{font-size:12px;font-weight:700;color:#1e5f3f}.intel-status{display:inline-block;background:#e8f2e7;color:#29543a;padding:5px 7px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.03em}.intel-muted{font-size:11px;color:#718072}.intel-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.intel-header h3{margin:0}.intel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intel-note{padding:12px 15px;border-left:4px solid #a9d783;background:#eff5e9;color:#3d5945;font-size:12px;line-height:1.6}.intel-table{overflow:auto}.intel-table table{width:100%;border-collapse:collapse;font-size:12px}.intel-table td,.intel-table th{padding:11px;border-bottom:1px solid #e1e7dc;text-align:left}.intel-table th{color:#586f61}.intel-filter{border:1px solid #b9cbbb;padding:9px;border-radius:8px;background:white;color:#2d4a39}@media(max-width:700px){.intel-cards{grid-template-columns:1fr}}
 </style>
+<style>.skip-link{position:fixed;top:-100px;left:8px;z-index:100;background:white;color:#10251b;padding:12px;border:2px solid #294e35}.skip-link:focus{top:8px}.view h1:focus,.view h2:focus,#app-main:focus{outline:3px solid #2468a3;outline-offset:4px}select:focus-visible{outline:3px solid #2468a3;outline-offset:3px}</style>
 </head>
 <body>
+<a class="skip-link" href="#app-main">Skip to content</a>
 <div class="app">
-<aside class="side"><div class="brand"><div class="brand-mark">↗</div><div><strong>FOLLOW<br>THE MONEY</strong><small>FUNDED DESTRUCTION</small></div></div><div class="nav-group"><small>EXPLORE</small><button class="nav active" data-view="home"><span>⌕</span><span class="label">Discover</span></button><button class="nav" data-view="trace"><span>⌁</span><span class="label">Trace My Dollar</span></button><button class="nav" data-view="watch"><span>☆</span><span class="label">My Watchlist</span></button><button class="nav" data-view="sources"><span>▤</span><span class="label">Data & Sources</span></button></div><div class="side-bottom"><span class="chip">EARLY PROTOTYPE</span><p>Make the invisible visible. Trace documented financial relationships with evidence, not assumptions.</p><a href="/" aria-label="Funded Destruction home">Funded Destruction ↗</a></div></aside>
-<nav class="mobile-nav" aria-label="App navigation"><button data-view="home" class="active">Discover</button><button data-view="trace">Trace My Dollar</button><button data-view="watch">Watchlist</button><button data-view="sources">Sources</button></nav>
-<main class="main"><div class="top"><div class="breadcrumb">FUNDED DESTRUCTION <span style="margin:0 9px">/</span> <b id="crumb">Discover</b></div><div class="top-actions"><span class="tag">● INTERACTIVE PROTOTYPE</span><div class="circle">↗</div></div></div>
-<section id="home" class="view active"><div class="hero"><div><div class="overline">A NEW KIND OF TRANSPARENCY</div><h1>Before you spend,<br><em>follow the money.</em></h1><p>Discover who owns the brands you buy, explore public financial records, and investigate the environmental impact behind corporate decisions.</p></div><div class="hero-art" aria-hidden="true"><div class="flow-icon">◎</div></div></div><form class="search-panel" id="searchform"><label>⌕ <input id="company-search" autocomplete="off" aria-label="Search companies" placeholder="Search a company or brand..."/></label><button class="primary" type="submit">Explore company ↗</button></form><section id="research-coverage" class="panel" aria-label="Live research coverage" style="margin:20px 0;padding:22px">
+<aside class="side"><div class="brand"><div class="brand-mark">↗</div><div><strong>FOLLOW<br>THE MONEY</strong><small>FUNDED DESTRUCTION</small></div></div><div class="nav-group" role="navigation" aria-label="App navigation"><small>EXPLORE</small><button class="nav active" data-view="home" aria-label="Discover" aria-pressed="true"><span>⌕</span><span class="label">Discover</span></button><button class="nav" data-view="trace" aria-label="Trace My Dollar" aria-pressed="false"><span>⌁</span><span class="label">Trace My Dollar</span></button><button class="nav" data-view="watch" aria-label="My Watchlist" aria-pressed="false"><span>☆</span><span class="label">My Watchlist</span></button><button class="nav" data-view="sources" aria-label="Data & Sources" aria-pressed="false"><span>▤</span><span class="label">Data & Sources</span></button></div><div class="side-bottom"><span class="chip">EARLY PROTOTYPE</span><p>Make the invisible visible. Trace documented financial relationships with evidence, not assumptions.</p><a href="/" aria-label="Funded Destruction home">Funded Destruction ↗</a></div></aside>
+<nav class="mobile-nav" aria-label="App navigation"><button data-view="home" class="active" aria-label="Discover" aria-pressed="true">Discover</button><button data-view="trace" aria-label="Trace My Dollar" aria-pressed="false">Trace My Dollar</button><button data-view="watch" aria-label="My Watchlist" aria-pressed="false">Watchlist</button><button data-view="sources" aria-label="Data & Sources" aria-pressed="false">Sources</button></nav>
+<main class="main" id="app-main" tabindex="-1"><div class="top"><div class="breadcrumb">FUNDED DESTRUCTION <span style="margin:0 9px">/</span> <b id="crumb">Discover</b></div><div class="top-actions"><span class="tag">● INTERACTIVE PROTOTYPE</span><div class="circle">↗</div></div></div>
+<section id="home" class="view active"><div class="hero"><div><div class="overline">A NEW KIND OF TRANSPARENCY</div><h1 tabindex="-1">Before you spend,<br><em>follow the money.</em></h1><p>Discover who owns the brands you buy, explore public financial records, and investigate the environmental impact behind corporate decisions.</p></div><div class="hero-art" aria-hidden="true"><div class="flow-icon">◎</div></div></div><form class="search-panel" id="searchform"><label>⌕ <input id="company-search" autocomplete="off" aria-label="Search companies" placeholder="Search a company or brand..."/></label><button class="primary" type="submit">Explore company ↗</button></form><section id="research-coverage" class="panel" aria-label="Live research coverage" style="margin:20px 0;padding:22px">
 <div class="section-head" style="margin:0 0 12px"><h2 style="font-size:19px">Research coverage</h2><small id="research-coverage-status" role="status">Checking live database…</small></div>
 <div id="research-coverage-counts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px" aria-live="polite">
 <p>Current records will appear here when the database responds.</p>
 </div>
 <p style="font-size:12px;color:var(--muted);margin-top:14px">Coverage is selective. A listed company is not accused of wrongdoing, and absence of a finding does not prove compliance.</p>
 </section><div class="section-head"><h2>Explore company profiles</h2><small id="companycount" aria-live="polite">Loading company records…</small></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px"><label for="company-research-filter" style="font-weight:600">Research filter</label><select id="company-research-filter" style="padding:10px;border:1px solid var(--rule);border-radius:10px;background:white;color:var(--ink)"><option value="all">All companies</option><option value="relationships">Documented relationships</option><option value="enforcement">Historical EPA enforcement</option></select><small id="research-filter-description" style="color:var(--muted)">Showing all companies with available research</small></div><div class="grid" id="company-grid"></div><div class="section-head"><h2>What you can discover</h2></div><div class="lower"><div class="panel"><h3>Look beyond the label.</h3><p>A single company profile will bring together documented ownership, political spending, lobbying, environmental filings, and investigative findings—each linked to its original source.</p><div class="track"><span>⌕</span><div><b>Company search</b><small>Explore companies and brands from one place</small></div></div><div class="track"><span>⌁</span><div><b>Trace My Dollar</b><small>See funding relationships with source-level evidence</small></div></div><div class="track"><span>☆</span><div><b>Company watchlist</b><small>Save brands you want to research again</small></div></div></div><div class="panel"><h3>Built for accountability.</h3><p>We distinguish corporate spending, PAC donations, lobbying, grants, investments, and allegations. One category does not prove another.</p><div class="notice"><b>Prototype data policy:</b> This preview lists real company profiles and approved, source-linked disclosures. Inclusion does not imply environmental wrongdoing. Unverified or pending claims are not displayed.</div><p style="margin-top:17px">Future feature: public reports submitted through Funded Destruction's moderated Evidence Desk.</p></div></div></section>
-<section id="profile" class="view"><div class="detail-head"><div><span class="overline" style="color:#597e4d">COMPANY PROFILE · RESEARCH PREVIEW</span><h2 id="profile-name">Company</h2><p>Each company profile displays approved financial research and original sources where available. Political spending, company revenue and environmental issues must not be conflated.</p></div><button class="ghost" id="watch-toggle">☆ Add to watchlist</button></div><div class="tabs" id="profile-tabs"><button class="tab active" data-tab="Financial disclosures">Financial disclosures</button><button class="tab" data-tab="Political spending">Political spending</button><button class="tab" data-tab="Environmental records">Environmental records</button><button class="tab" data-tab="Ownership">Ownership</button><button class="tab" data-tab="Sources & methodology">Sources & methodology</button></div><div id="profile-panel"></div><div id="company-intelligence" class="intel-intro" aria-live="polite"></div></section>
-<section id="trace" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">FEATURE 02 / VISUAL FINANCIAL RESEARCH</div><h2>Trace My Dollar</h2><p>Explore a company's financial relationships—without pretending a consumer purchase can be traced to a particular donation.</p></div></div><div class="panel" style="margin-top:23px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 id="trace-heading">Choose a company</h3><button class="ghost" id="trace-copy-link" type="button">Copy investigation link</button><button class="ghost" id="trace-change">Back to results</button></div><div class="trace-tools"><label for="trace-filter">Show records</label><select id="trace-filter"><option value="all">All documented relationships</option><option value="disclosures">Financial disclosures</option><option value="relationships">Documented relationships</option></select><button class="ghost" id="trace-export">Export selected records (CSV)</button></div><div class="trace-graph" id="trace-graph" role="region" aria-label="Documented relationship network"><p class="trace-empty">Open a company profile with verified research to explore its financial network.</p></div><div class="trace-evidence" id="trace-evidence" aria-live="polite"></div><p class="disclaimer">This research display only shows approved records and clearly distinguishes disclosed financial context from documented relationships. Each future relationship will include the financial instrument, amount where disclosed, date range, entity type, and primary-source link.</p></div><div class="section-head"><h2>What counts as a verified connection?</h2></div><div class="grid"><div class="card"><strong>Direct transaction</strong><p>Documented payment, donation, grant, or investment, attributed to the correct entity.</p></div><div class="card"><strong>Disclosed association</strong><p>Membership or corporate relationship supported by public documents, without assuming a particular payment.</p></div><div class="card"><strong>Reported allegation</strong><p>Clearly attributed reporting or allegation, separate from a legal finding or proven transaction.</p></div></div></section>
-<section id="watch" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">FEATURE 03 / PERSONAL RESEARCH</div><h2>My Watchlist</h2><p>Save companies you want to explore. Your selections are stored in this browser on this device only.</p></div></div><div class="panel" style="margin-top:23px"><h3>Saved companies</h3><div id="watch-items" class="empty">Nothing saved yet.</div></div><p class="disclaimer">This prototype does not send alerts, create accounts, or transmit your watchlist to a server.</p></section>
-<section id="sources" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">HOW WE RESEARCH</div><h2>Data & Sources</h2><p class="sources-intro">A financial-transparency platform earns trust through documentation. The initial research pipeline will start with public primary records and distinguish them from editorial analysis.</p></div></div><div class="grid" style="margin-top:22px"><div class="card"><strong>FEC</strong><p>U.S. federal campaign-finance records. Contributions must be distinguished by donor type and recipient.</p><a href="https://www.fec.gov/data/" target="_blank" rel="noopener">Browse source ↗</a></div><div class="card"><strong>SEC EDGAR</strong><p>Public-company filings, ownership disclosures, and material financial reporting.</p><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Browse source ↗</a></div><div class="card"><strong>EPA ECHO</strong><p>U.S. environmental compliance and enforcement information, with coverage limits.</p><a href="https://echo.epa.gov/" target="_blank" rel="noopener">Browse source ↗</a></div></div><div id="source-intelligence" class="intel-intro"></div><div class="review-card"><h4>Research editor's prepublication checklist</h4><small>Local interactive checklist only; it does not submit approvals or update the public database.</small><label><input type="checkbox" class="review-check"> Confirm the original disclosure document and URLs are still accessible.</label><label><input type="checkbox" class="review-check"> Match spending entity, recipient committee, reporting period, and amounts.</label><label><input type="checkbox" class="review-check"> Separate corporate treasury spending from independently funded PAC contributions.</label><label><input type="checkbox" class="review-check"> Confirm legal/ethical review and corrections contact before publication.</label><label><input type="checkbox" class="review-check"> Check dates, completeness, and whether a more recent report has appeared.</label><p class="review-count" id="review-count">0 / 5 editor checks completed (this device only)</p></div><div class="panel" style="margin-top:20px"><h3>Publication safeguards</h3><ul class="sources"><li>Match every record to the correct legal entity, subsidiary, reporting period, and jurisdiction.</li><li>Publish the original source URL and retrieval or verification date.</li><li>Distinguish spending, donations, lobbying, investments, and memberships.</li><li>Separate allegations, regulatory actions, settlements, and final legal findings.</li><li>Provide a correction and challenge process for published information.</li><li>Do not expose sensitive evidence or contributor identity through public records.</li></ul></div></section>
+<section id="profile" class="view"><div class="detail-head"><div><span class="overline" style="color:#597e4d">COMPANY PROFILE · RESEARCH PREVIEW</span><h2 id="profile-name" tabindex="-1">Company</h2><p>Each company profile displays approved financial research and original sources where available. Political spending, company revenue and environmental issues must not be conflated.</p></div><button class="ghost" id="watch-toggle">☆ Add to watchlist</button></div><div class="tabs" id="profile-tabs" role="group" aria-label="Profile research categories"><button class="tab active" data-tab="Financial disclosures" aria-pressed="true">Financial disclosures</button><button class="tab" data-tab="Political spending" aria-pressed="false">Political spending</button><button class="tab" data-tab="Environmental records" aria-pressed="false">Environmental records</button><button class="tab" data-tab="Ownership" aria-pressed="false">Ownership</button><button class="tab" data-tab="Sources & methodology" aria-pressed="false">Sources & methodology</button></div><div id="profile-panel" aria-live="polite"></div><div id="company-intelligence" class="intel-intro" aria-live="polite"></div></section>
+<section id="trace" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">FEATURE 02 / VISUAL FINANCIAL RESEARCH</div><h2 tabindex="-1">Trace My Dollar</h2><p>Explore a company's financial relationships—without pretending a consumer purchase can be traced to a particular donation.</p></div></div><div class="panel" style="margin-top:23px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 id="trace-heading">Choose a company</h3><button class="ghost" id="trace-copy-link" type="button">Copy investigation link</button><button class="ghost" id="trace-change">Back to results</button></div><div class="trace-tools"><label for="trace-filter">Show records</label><select id="trace-filter"><option value="all">All documented relationships</option><option value="disclosures">Financial disclosures</option><option value="relationships">Documented relationships</option></select><button class="ghost" id="trace-export">Export selected records (CSV)</button></div><div class="trace-graph" id="trace-graph" role="region" aria-label="Documented relationship network"><p class="trace-empty">Open a company profile with verified research to explore its financial network.</p></div><div class="trace-evidence" id="trace-evidence" aria-live="polite"></div><p class="disclaimer">This research display only shows approved records and clearly distinguishes disclosed financial context from documented relationships. Each future relationship will include the financial instrument, amount where disclosed, date range, entity type, and primary-source link.</p></div><div class="section-head"><h2>What counts as a verified connection?</h2></div><div class="grid"><div class="card"><strong>Direct transaction</strong><p>Documented payment, donation, grant, or investment, attributed to the correct entity.</p></div><div class="card"><strong>Disclosed association</strong><p>Membership or corporate relationship supported by public documents, without assuming a particular payment.</p></div><div class="card"><strong>Reported allegation</strong><p>Clearly attributed reporting or allegation, separate from a legal finding or proven transaction.</p></div></div></section>
+<section id="watch" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">FEATURE 03 / PERSONAL RESEARCH</div><h2 tabindex="-1">My Watchlist</h2><p>Save companies you want to explore. Your selections are stored in this browser on this device only.</p></div></div><div class="panel" style="margin-top:23px"><h3>Saved companies</h3><div id="watch-items" class="empty">Nothing saved yet.</div></div><p class="disclaimer">This prototype does not send alerts, create accounts, or transmit your watchlist to a server.</p></section>
+<section id="sources" class="view"><div class="detail-head"><div><div class="overline" style="color:#597e4d">HOW WE RESEARCH</div><h2 tabindex="-1">Data & Sources</h2><p class="sources-intro">A financial-transparency platform earns trust through documentation. The initial research pipeline will start with public primary records and distinguish them from editorial analysis.</p></div></div><div class="grid" style="margin-top:22px"><div class="card"><strong>FEC</strong><p>U.S. federal campaign-finance records. Contributions must be distinguished by donor type and recipient.</p><a href="https://www.fec.gov/data/" target="_blank" rel="noopener">Browse source ↗</a></div><div class="card"><strong>SEC EDGAR</strong><p>Public-company filings, ownership disclosures, and material financial reporting.</p><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Browse source ↗</a></div><div class="card"><strong>EPA ECHO</strong><p>U.S. environmental compliance and enforcement information, with coverage limits.</p><a href="https://echo.epa.gov/" target="_blank" rel="noopener">Browse source ↗</a></div></div><div id="source-intelligence" class="intel-intro"><p>Company-specific source records appear only in profiles from the verified directory.</p></div><div class="review-card"><h4>Research editor's prepublication checklist</h4><small>Local interactive checklist only; it does not submit approvals or update the public database.</small><label><input type="checkbox" class="review-check"> Confirm the original disclosure document and URLs are still accessible.</label><label><input type="checkbox" class="review-check"> Match spending entity, recipient committee, reporting period, and amounts.</label><label><input type="checkbox" class="review-check"> Separate corporate treasury spending from independently funded PAC contributions.</label><label><input type="checkbox" class="review-check"> Confirm legal/ethical review and corrections contact before publication.</label><label><input type="checkbox" class="review-check"> Check dates, completeness, and whether a more recent report has appeared.</label><p class="review-count" id="review-count">0 / 5 editor checks completed (this device only)</p></div><div class="panel" style="margin-top:20px"><h3>Publication safeguards</h3><ul class="sources"><li>Match every record to the correct legal entity, subsidiary, reporting period, and jurisdiction.</li><li>Publish the original source URL and retrieval or verification date.</li><li>Distinguish spending, donations, lobbying, investments, and memberships.</li><li>Separate allegations, regulatory actions, settlements, and final legal findings.</li><li>Provide a correction and challenge process for published information.</li><li>Do not expose sensitive evidence or contributor identity through public records.</li></ul></div></section>
 <footer><span>© Funded Destruction · <a href="/">Home</a> · <a href="/editorial-policy/">Editorial standards &amp; corrections</a> · <a href="/privacy/">Privacy</a></span><span>Research preview. Evidence first. Reporting is not open. &nbsp;·&nbsp; Not indexed by search engines.</span></footer></main></div><div class="toast" id="toast" role="status"></div>
 <script>
-const companies=[{name:"McDonald's",initials:"M",category:"Restaurants"},{name:"Walmart",initials:"W",category:"Retail"},{name:"Coca-Cola",initials:"C",category:"Beverages"},{name:"Amazon",initials:"A",category:"Technology & retail"},{name:"Nike",initials:"N",category:"Apparel"},{name:"Apple",initials:"A",category:"Technology"}];
-companies[0].slug='mcdonalds';let activeCompany=companies[0]; let currentTab="Financial disclosures";let watch=[];try{watch=JSON.parse(localStorage.getItem("ftm-watch-v1")||"[]");if(!Array.isArray(watch))watch=[]}catch{watch=[]}
+const companies=[];let activeCompany={slug:'',name:'No approved company'}; let currentTab="Financial disclosures";let watch=[];try{watch=JSON.parse(localStorage.getItem("ftm-watch-v1")||"[]");if(!Array.isArray(watch))watch=[]}catch{watch=[]}
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTime);window.toastTime=setTimeout(()=>$('toast').classList.remove('show'),2800)}
-function navigate(view){if((view==='profile'||view==='trace')&&!companies.length){notify('No approved company profile is currently available.');return;}document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===view));$('crumb').textContent=({home:'Discover',profile:'Company profile',trace:'Trace My Dollar',watch:'My Watchlist',sources:'Data & Sources'})[view];window.scrollTo({top:0,behavior:'smooth'});if(view==='watch')renderWatch();if(view==='trace'){renderTrace();if(!traceData()&&activeCompany.slug==='mcdonalds')loadVerifiedProfile()}}
+function navigate(view,{moveFocus=true}={}){
+ const section=$(view);if(!section?.classList.contains('view'))return false;
+ if((view==='profile'||view==='trace')&&!companies.length){notify(window.fdCatalogUnavailable?'Verified directory unavailable. Please try again later.':'No approved company profile is currently available.');return false;}
+ document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));
+ document.querySelectorAll('[data-view]').forEach(el=>{const active=el.dataset.view===view;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+ $('crumb').textContent=({home:'Discover',profile:'Company profile',trace:'Trace My Dollar',watch:'My Watchlist',sources:'Data & Sources'})[view];
+ if(view==='watch')renderWatch();
+ if(view==='trace')renderTrace();
+ if(moveFocus){section.querySelector('h1,h2')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+ return true;
+}
+function syncProfileControls(){document.querySelectorAll('[data-tab]').forEach(t=>{const active=t.dataset.tab===currentTab;t.classList.toggle('active',active);t.setAttribute('aria-pressed',String(active));});}
 document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.view)));
 function matchingCompanies(query=''){
  const mode=$('company-research-filter')?.value||'all';
@@ -57,25 +69,31 @@ function matchingCompanies(query=''){
 function renderCompanies(query=''){
  const mode=$('company-research-filter')?.value||'all';
  const matches=matchingCompanies(query);
- $('companycount').textContent=matches.length+' company profile'+(matches.length===1?'':'s')+(window.fdCatalogLoaded?' · live D1 research':window.fdCatalogUnavailable?' · offline design preview':' · loading database');
+ if(!window.fdCatalogLoaded){
+  const unavailable=Boolean(window.fdCatalogUnavailable);
+  $('companycount').textContent=unavailable?'Verified directory unavailable':'Loading verified company directory…';
+  $('company-grid').innerHTML='<div class="card" style="grid-column:1/-1"><strong>'+(unavailable?'Research temporarily unavailable':'Loading approved company profiles…')+'</strong><p>'+(unavailable?'No example or cached company records are substituted. Reload the page to retry.':'Company profiles are displayed only after the verified directory responds.')+'</p></div>';
+  return;
+ }
+ $('companycount').textContent=matches.length+' company profile'+(matches.length===1?'':'s')+' · live D1 research';
  const desc=$('research-filter-description');if(desc)desc.textContent=mode==='relationships'?'Showing documented, source-linked entity relationships':mode==='enforcement'?'Showing EPA enforcement records with approved sources':'Showing all companies with available research';
  $('company-grid').innerHTML=matches.length?matches.map(c=>{
   const count=Number(c.approved_records||0),relations=Number(c.approved_relationships||0),enforcement=Number(c.approved_enforcement_records||0);
   const caption=count>0?count+' approved source-linked record'+(count===1?'':'s'):'No approved financial records yet';
   const labels=[relations?relations+' documented relationship'+(relations===1?'':'s'):'',enforcement?enforcement+' historical EPA case'+(enforcement===1?'':'s'):''].filter(Boolean).join(' · ');
   const label=count>0||relations>0?'SOURCED RESEARCH':'RESEARCH PENDING';
-  return `<div class="card"><div class="logo">${escapeHtml(c.initials||c.name.slice(0,1))}</div><strong>${escapeHtml(c.name)}</strong><p>${escapeHtml(c.category||'Sector not specified')}<br>${escapeHtml(caption)}${labels?'<br><b>'+escapeHtml(labels)+'</b>':''}</p><div class="cardfoot"><span class="pill">${label}</span><button class="ghost company-link" data-company="${escapeHtml(c.name)}">Explore ↗</button></div>${relations?'<button class="ghost company-trace" data-company="'+escapeHtml(c.name)+'" style="margin-top:10px">Explore evidence network ↗</button>':''}</div>`;
+  return `<div class="card"><div class="logo">${escapeHtml(c.initials||c.name.slice(0,1))}</div><strong>${escapeHtml(c.name)}</strong><p>${escapeHtml(c.category||'Sector not specified')}<br>${escapeHtml(caption)}${labels?'<br><b>'+escapeHtml(labels)+'</b>':''}</p><div class="cardfoot"><span class="pill">${label}</span><button class="ghost company-link" aria-label="Explore ${escapeHtml(c.name)}" data-company="${escapeHtml(c.name)}">Explore ↗</button></div>${relations?'<button class="ghost company-trace" aria-label="Explore evidence network for '+escapeHtml(c.name)+'" data-company="'+escapeHtml(c.name)+'" style="margin-top:10px">Explore evidence network ↗</button>':''}</div>`;
  }).join(''):`<div class="card" style="grid-column:1/-1"><strong>No matching companies</strong><p>Try another research category. Only approved and source-linked records appear in these filters.</p></div>`;
  document.querySelectorAll('.company-link').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)));
  document.querySelectorAll('.company-trace').forEach(b=>b.addEventListener('click',()=>{openCompany(b.dataset.company);navigate('trace')}));
 }
 $('company-research-filter')?.addEventListener('change',()=>renderCompanies($('company-search').value));
-function openCompany(name){const company=companies.find(c=>c.name===name);if(!company){notify('This company is not in the available directory.');return;}activeCompany=company;$('profile-name').textContent=activeCompany.name;currentTab='Financial disclosures';document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));renderProfile();navigate('profile')}
+function openCompany(name){const company=companies.find(c=>c.name===name);if(!company){notify('This company is not in the available directory.');return;}resetVerifiedProfile();activeCompany=company;$('profile-name').textContent=activeCompany.name;currentTab='Financial disclosures';syncProfileControls();renderProfile();navigate('profile')}
 function renderProfile(){$('watch-toggle').textContent=(watch.includes(activeCompany.name)?'★ Remove from watchlist':'☆ Add to watchlist');let content={"Financial disclosures":['Financial disclosures','Approved company-reported financial results and other financial-context records appear here. Revenue is not evidence of a political payment or environmental wrongdoing.'],"Political spending":['Political spending','Campaign contributions, lobbying expenditures, and political-action-committee records require entity-level source verification. An employee-funded PAC must not be presented as a corporation’s direct donation.'],"Environmental records":['Environmental records','Environmental compliance, enforcement actions, company statements, and investigative findings must be presented with jurisdiction and outcome clearly labeled.'],"Ownership":['Ownership and subsidiaries','The ownership network will distinguish legal parents, subsidiaries, brands, and investors. Ownership alone does not demonstrate a particular payment.'],"Sources & methodology":['Source register','Every published financial claim will have a source link, reporting period, entity match, and review status. Approved records and their source links appear below when available; unapproved claims are not displayed.']}[currentTab];$('profile-panel').innerHTML=`<div class="record"><div style="font-size:35px">⌕</div><h3>${content[0]}</h3><p>${content[1]}</p><span class="pill">VERIFICATION PENDING</span><div class="source-links" style="margin-top:19px"><a href="https://www.fec.gov/data/" target="_blank" rel="noopener">FEC data ↗</a><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC filings ↗</a><a href="https://echo.epa.gov/" target="_blank" rel="noopener">EPA ECHO ↗</a></div></div>`}
-document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>{currentTab=t.dataset.tab;document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('active',a===t));renderProfile()}));
+document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>{currentTab=t.dataset.tab;syncProfileControls();renderProfile()}));
 function saveWatch(){try{localStorage.setItem('ftm-watch-v1',JSON.stringify(watch))}catch{notify('This browser cannot save your watchlist')}}
 $('watch-toggle').addEventListener('click',()=>{if(watch.includes(activeCompany.name)){watch=watch.filter(x=>x!==activeCompany.name);notify('Removed from your watchlist')}else{watch.push(activeCompany.name);notify('Saved to your watchlist')}saveWatch();renderProfile()});
-function renderWatch(){const visibleWatch=watch.filter(name=>companies.some(c=>c.name===name));$('watch-items').innerHTML=visibleWatch.length?visibleWatch.map(name=>`<div class="watch-row"><div><strong>${escapeHtml(name)}</strong><p>Saved locally · no alert service connected</p></div><button class="ghost watch-open" data-company="${escapeHtml(name)}">Open profile ↗</button></div>`).join(''):'<div class="empty">No saved companies yet. Explore a profile and select “Add to watchlist.”</div>';document.querySelectorAll('.watch-open').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)))}
+function renderWatch(){if(!window.fdCatalogLoaded){$('watch-items').innerHTML='<div class="empty">'+(window.fdCatalogUnavailable?'Verified directory unavailable. Your local watchlist has not been changed.':'Waiting for the verified directory…')+'</div>';return;}const visibleWatch=watch.filter(name=>companies.some(c=>c.name===name));$('watch-items').innerHTML=visibleWatch.length?visibleWatch.map(name=>`<div class="watch-row"><div><strong>${escapeHtml(name)}</strong><p>Saved locally · no alert service connected</p></div><button class="ghost watch-open" aria-label="Open profile: ${escapeHtml(name)}" data-company="${escapeHtml(name)}">Open profile ↗</button></div>`).join(''):'<div class="empty">No saved companies yet. Explore a profile and select “Add to watchlist.”</div>';document.querySelectorAll('.watch-open').forEach(b=>b.addEventListener('click',()=>openCompany(b.dataset.company)))}
 function renderTrace(){$('trace-heading').textContent='Tracing: '+activeCompany.name}
 $('trace-change').addEventListener('click',()=>navigate('home'));
 $('searchform').addEventListener('submit',e=>{
@@ -86,17 +104,22 @@ $('searchform').addEventListener('submit',e=>{
  const exact=matches.find(c=>c.name.toLowerCase()===val.toLowerCase());
  if(exact||matches.length===1){openCompany((exact||matches[0]).name);return;}
  renderCompanies(val);
- notify(matches.length?'Choose a company from the matching profiles.':'No verified company profile matches this search and filter.');
+ notify(!window.fdCatalogLoaded?'Verified directory not available yet.':matches.length?'Choose a company from the matching profiles.':'No verified company profile matches this search and filter.');
 });
 $('company-search').addEventListener('input',e=>renderCompanies(e.target.value));
 renderCompanies();renderWatch();renderTrace();
 </script>
 <script>
-/* V2: optional server-backed catalog. Without a D1 binding this remains a usable design preview. */
+/* Verified evidence is rendered only from the approved-only live API. */
 const originalProfileRender = renderProfile;
 const originalTraceRender = renderTrace;
 let remoteProfile = null;
 let profileRequest = 0;
+let profileStatus='idle';
+function resetVerifiedProfile(){remoteProfile=null;profileRequest++;profileStatus='idle';}
+function profileUnavailableMessage(){return profileStatus==='withdrawn'?'This profile is no longer available in the approved directory. Return to Discover and reload the page.':'Live approved research is temporarily unavailable. No pilot or cached records are substituted. Return to Discover and reopen the profile to retry.';}
+function showProfileStatus(){const panel=$('profile-panel');if(!panel)return;panel.innerHTML='<div class="record"><h3>'+((profileStatus==='error'||profileStatus==='withdrawn')?'Verified records unavailable':'Loading approved research…')+'</h3><p>'+escapeHtml((profileStatus==='error'||profileStatus==='withdrawn')?profileUnavailableMessage():'Waiting for the verified research database.')+'</p></div>';}
+
 function safeSourceUrl(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}}
 function toMoney(amount,currency){if(amount===null||amount===undefined)return 'Amount undisclosed';try{return new Intl.NumberFormat('en-US',{style:'currency',currency:currency||'USD',maximumFractionDigits:0}).format(Number(amount))}catch{return String(amount)}}
 function displayVerifiedRecords(data){
@@ -126,12 +149,25 @@ function displayVerifiedRecords(data){
  panel.innerHTML='<div class="panel"><h3>'+escapeHtml(titles[currentTab]||'Research')+' <small>('+items.length+')</small></h3><p>Approved records only. A settlement is a historical enforcement outcome, corporate sales are not political payments, and relationships do not imply financial transfers.</p>'+cards+'</div>';
 }
 async function loadVerifiedProfile(){
- const id=++profileRequest;const slug=activeCompany.slug;if(!slug)return;
- try{const response=await fetch('/api/companies/'+encodeURIComponent(slug),{headers:{Accept:'application/json'}});let data=null;if(response.ok&&response.headers.get('content-type')?.includes('application/json')){try{const candidate=await response.json();if(candidate.company&&candidate.company.slug===slug)data=candidate}catch{}}if(!data&&slug==='mcdonalds'&&response.status!==404&&!window.fdCatalogLoaded){const fallback=await fetch('/pilot-mcdonalds.json');if(!fallback.ok)return;data=await fallback.json()}if(!data)return;if(id!==profileRequest||activeCompany.slug!==slug)return;
- remoteProfile=data;displayVerifiedRecords(data);if(document.getElementById('trace').classList.contains('active'))renderTrace();
- }catch{/* offline design preview remains usable */}
+ const slug=activeCompany.slug;
+ if(!window.fdCatalogLoaded||!companies.some(c=>c.slug===slug)||profileStatus==='loading')return;
+ const id=++profileRequest;remoteProfile=null;profileStatus='loading';showProfileStatus();
+ try{
+  const response=await fetch('/api/companies/'+encodeURIComponent(slug),{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(id!==profileRequest||activeCompany.slug!==slug)return;
+  if(response.status===404){profileStatus='withdrawn';throw Error('Profile withdrawn');}
+  if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Unavailable');
+  const data=await response.json();
+  if(id!==profileRequest||activeCompany.slug!==slug)return;
+  if(data?.approved_only!==true||data.company?.slug!==slug||!Array.isArray(data.records)||!Array.isArray(data.relationships)||!data.records.concat(data.relationships).length||data.records.concat(data.relationships).some(r=>!r||!safeSourceUrl(r.source_url)))throw Error('Invalid approved evidence');
+  remoteProfile=data;profileStatus='ready';displayVerifiedRecords(data);
+ }catch{
+  if(id!==profileRequest||activeCompany.slug!==slug)return;
+  remoteProfile=null;if(profileStatus!=='withdrawn')profileStatus='error';showProfileStatus();
+ }
+ if(document.getElementById('trace').classList.contains('active'))renderTrace();
 }
-renderProfile=function(){originalProfileRender();if(remoteProfile&&remoteProfile.company.slug===activeCompany.slug)displayVerifiedRecords(remoteProfile);else loadVerifiedProfile()};
+renderProfile=function(){originalProfileRender();if(remoteProfile&&remoteProfile.company.slug===activeCompany.slug)displayVerifiedRecords(remoteProfile);else{showProfileStatus();if(profileStatus==='idle')loadVerifiedProfile();}};
 function traceData(){return remoteProfile && remoteProfile.company && remoteProfile.company.slug===activeCompany.slug?remoteProfile:null}
 function traceCurrency(amount,currency){return toMoney(amount,currency)}
 
@@ -148,7 +184,7 @@ function traceDisclosures(data){
 }
 function showTraceEvidence(data,disclosures,links){
  const el=$('trace-evidence');
- if(!data){el.replaceChildren();el.append(document.createElement('p')).textContent='Loading approved research…';return}
+ if(!data){el.replaceChildren();el.append(document.createElement('p')).textContent=(profileStatus==='error'||profileStatus==='withdrawn')?profileUnavailableMessage():'Loading approved research…';return}
  const rows=disclosures.map(r=>{
   const title=escapeHtml(r.record_type||r.category||'Financial disclosure');
   const amount=r.amount==null?'Not disclosed':traceCurrency(r.amount,r.currency);
@@ -165,10 +201,11 @@ renderTrace=function(){
  originalTraceRender();
  const container=$('trace-graph');if(!container)return;
  const data=traceData(),filter=$('trace-filter').value;
+ $('trace-export').disabled=!data;
  if(!data){
-  container.innerHTML='<p class="trace-empty">Loading this company’s approved research from Cloudflare D1…</p>';
+  container.innerHTML='<p class="trace-empty">'+escapeHtml((profileStatus==='error'||profileStatus==='withdrawn')?profileUnavailableMessage():'Loading this company’s approved research…')+'</p>';
   showTraceEvidence(null,[],[]);
-  loadVerifiedProfile();
+  if(profileStatus==='idle')loadVerifiedProfile();
   return;
  }
  const allDisclosures=traceDisclosures(data),allLinks=approvedConnections(data);
@@ -198,81 +235,10 @@ $('trace-export').addEventListener('click',()=>{
 document.querySelectorAll('.review-check').forEach(c=>c.addEventListener('change',()=>{$('review-count').textContent=document.querySelectorAll('.review-check:checked').length+' / 5 editor checks completed (this device only)'}));
 </script>
 <script>
-/* V5: research lenses are distinct from financial transactions, and every item is source linked. */
-let v5Research=null;
-const v5Categories=['All','Corporate political contributions','Employee- and franchisee-funded PAC','Lobbying disclosures','Trade and business associations','Environmental performance','Environmental reporting'];
-let v5Filter='All';
-function v5Escape(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function v5Card(item){return `<article class="intel-card"><span class="intel-status">${v5Escape(item.state)}</span><h4 style="margin-top:12px">${v5Escape(item.category)}</h4>${item.metric?`<span class="intel-value">${v5Escape(item.metric)}</span>`:''}<p>${v5Escape(item.summary)}</p><div class="intel-muted">${v5Escape(item.period)} · ${v5Escape(item.evidence)}</div><p><a href="${v5Escape(item.source_url)}" target="_blank" rel="noopener noreferrer">Original source ↗</a></p></article>`}
-function renderV5(){
- const companyPanel=document.getElementById('company-intelligence');const sourcePanel=document.getElementById('source-intelligence');
- if(!v5Research)return;
- if(companyPanel){if(activeCompany.slug!=='mcdonalds'){companyPanel.innerHTML='';}else {const items=v5Research.records.filter(r=>v5Filter==='All'||r.category===v5Filter);
- companyPanel.innerHTML=`<div class="panel"><div class="intel-header"><h3>More ways to follow the money</h3><div class="intel-actions"><label for="intel-filter" style="font-size:12px">Research lens</label><select class="intel-filter" id="intel-filter">${v5Categories.map(x=>`<option value="${v5Escape(x)}" ${v5Filter===x?'selected':''}>${v5Escape(x)}</option>`).join('')}</select></div></div><p>Separate corporate contributions, PAC activity, lobbying, association membership and environmental reporting—without combining unrelated figures.</p><div class="intel-note">Only the selected PAC contributions in the pilot are transaction-level records. The other political-spending categories below are source-discovery entries; McDonald’s 2025 environmental metric is a company self-report. None implies misconduct.</div><div class="intel-cards">${items.map(v5Card).join('')}</div></div>`;
- document.getElementById('intel-filter').addEventListener('change',e=>{v5Filter=e.target.value;renderV5()});}}
- if(sourcePanel)sourcePanel.innerHTML=`<div class="panel"><div class="intel-header"><h3>McDonald’s research coverage</h3><button class="ghost" type="button" id="v5-export">Export source register CSV</button></div><p>Six documented research categories. Categories with no reviewed amounts are shown as source links, not numerical findings.</p><div class="intel-table"><table><thead><tr><th>Research category</th><th>Status</th><th>Period</th><th>Primary source</th></tr></thead><tbody>${v5Research.records.map(r=>`<tr><td>${v5Escape(r.category)}</td><td>${v5Escape(r.state)}</td><td>${v5Escape(r.period)}</td><td><a href="${v5Escape(r.source_url)}" target="_blank" rel="noopener noreferrer">View ↗</a></td></tr>`).join('')}</tbody></table></div></div>`;
- if(sourcePanel){document.getElementById('v5-export').addEventListener('click',()=>{const rows=[['category','status','period','evidence','summary','source_url'],...v5Research.records.map(r=>[r.category,r.state,r.period,r.evidence,r.summary,r.source_url])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='funded-destruction-mcdonalds-source-register.csv';a.click();URL.revokeObjectURL(url)})}
-}
-const v5OriginalOpenCompany=openCompany;
-openCompany=function(name){v5OriginalOpenCompany(name);queueMicrotask(renderV5)};
-fetch('./mcdonalds-research-lenses.json').then(r=>{if(!r.ok)throw Error('missing');return r.json()}).then(d=>{v5Research=d;renderV5()}).catch(()=>{const e=document.getElementById('source-intelligence');if(e)e.textContent='Additional research register unavailable in this preview.'});
-</script>
-<script>
-/* Database-backed record viewer. Existing sample research stays available when D1 is not configured. */
-(function(){
-const profile=document.getElementById('profile');
-if(!profile)return;
-const panel=document.createElement('section');
-panel.id='approved-d1-research';
-panel.setAttribute('aria-live','polite');
-panel.style.cssText='margin:22px 0;padding:22px;background:#fffefa;border:1px solid #dbe0d7;border-radius:16px';
-profile.append(panel);
-function elem(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
-let requestSerial=0;
-async function refreshApprovedResearch(){
- const serial=++requestSerial;
- panel.replaceChildren(elem('h2','Approved financial records'),elem('p','Checking whether the verified research database is connected…'));
- let slug=activeCompany?.slug||activeCompany?.name?.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- if(!slug)return;
- try{
-  const response=await fetch('/api/companies/'+encodeURIComponent(slug),{headers:{'Accept':'application/json'}});
-  if(serial!==requestSerial)return;
-  if(response.status===503){panel.replaceChildren(elem('h2','Approved financial records'),elem('p','Database not connected yet. The source-linked pilot below remains available for review.'));return;}
-  if(response.status===404){panel.replaceChildren(elem('h2','Approved financial records'),elem('p','No approved database profile is available for this company yet. The prototype is for research demonstration.'));return;}
-  if(!response.ok)throw Error('Unable to load verified records');
-  const data=await response.json();
-  panel.replaceChildren(elem('h2','Approved financial records'));
-  const records=Array.isArray(data.records)?data.records:[];
-  const links=Array.isArray(data.relationships)?data.relationships:[];
-  panel.append(elem('p',records.length+' approved record(s) and '+links.length+' approved relationship(s). Only records with approved sources are published.'));
-  for(const rec of records){
-   const article=elem('article');article.style.cssText='border-top:1px solid #dbe0d7;padding:14px 0';
-   article.append(elem('h3',rec.recipient_name||rec.record_type||rec.category));
-   const sum=rec.amount===null||rec.amount===undefined?'Amount not provided':new Intl.NumberFormat('en-US',{style:'currency',currency:rec.currency||'USD'}).format(rec.amount);
-   article.append(elem('p',rec.description+' — '+sum));
-   article.append(elem('small',[rec.category,rec.period_start,rec.period_end].filter(Boolean).join(' · ')));
-   if(rec.source_url){try{const u=new URL(rec.source_url);if(u.protocol==='https:'){const a=elem('a',' View original source');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';article.append(a)}}catch{}}
-   panel.append(article);
-  }
-  for(const link of links){
-   const article=elem('article');article.style.cssText='border-top:1px solid #dbe0d7;padding:14px 0';
-   article.append(elem('h3',link.target_name));
-   article.append(elem('p',(link.relationship_type||'Relationship')+' — '+(link.description||'See source')));
-   if(link.source_url){try{const u=new URL(link.source_url);if(u.protocol==='https:'){const a=elem('a',' View source');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';article.append(a)}}catch{}}
-   panel.append(article);
-  }
- }catch(e){if(serial===requestSerial)panel.replaceChildren(elem('h2','Approved financial records'),elem('p','Live record retrieval is unavailable. Check original sources in the research section below.'))}
-}
-const original=openCompany;
-openCompany=function(name){original(name);refreshApprovedResearch();};
-if(activeCompany)refreshApprovedResearch();
-})();
-</script>
-<script>
-/* The authoritative catalog comes from D1. Static six-company data remains as a fallback only. */
+/* The authoritative catalog comes from D1; all other catalog states are closed. */
 (async function loadFundedDestructionCatalog(){
  try{
-  const response=await fetch('/api/companies',{headers:{'Accept':'application/json'},cache:'no-store'});
+  const response=await fetch('/api/companies',{headers:{'Accept':'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw Error('Catalog unavailable');
   const json=await response.json();
   if(!Array.isArray(json.companies))throw Error('Invalid catalog');
@@ -290,15 +256,17 @@ if(activeCompany)refreshApprovedResearch();
   companies.splice(0,companies.length,...normalized);
   activeCompany=companies.find(c=>c.slug===currentSlug)||companies[0]||{slug:'',name:'No approved company'};
   if(!companies.some(c=>c.slug===currentSlug)){remoteProfile=null;profileRequest++;if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home');}
-  window.fdCatalogLoaded=true;
+  window.fdCatalogLoaded=true;window.fdCatalogUnavailable=false;
   window.fdRestoreDeepLink?.();
   renderCompanies(document.getElementById('company-search')?.value||'');
   renderWatch();
   if(document.getElementById('profile')?.classList.contains('active'))renderProfile();
  }catch(e){
-  window.fdCatalogUnavailable=true;
-  const note=document.getElementById('companycount');
-  if(note)note.textContent='Research preview · live directory unavailable';
+  companies.splice(0,companies.length);activeCompany={slug:'',name:'No approved company'};
+  remoteProfile=null;profileRequest++;
+  window.fdCatalogLoaded=false;window.fdCatalogUnavailable=true;
+  if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home',{moveFocus:false});
+  renderCompanies(document.getElementById('company-search')?.value||'');renderWatch();
  }
 })();
 </script>
@@ -349,14 +317,15 @@ if(activeCompany)refreshApprovedResearch();
   return url.pathname+url.search+url.hash;
  }
  const originalNavigate=navigate;
- navigate=function(view){
-  originalNavigate(view);
-  if(!restoring&&recognized.has(view)){
+ navigate=function(view,options){
+  const succeeded=originalNavigate(view,options);
+  if(succeeded&&!restoring&&recognized.has(view)){
    const next=shareUrl(view,activeCompany?.slug);
    if(next!==window.location.pathname+window.location.search+window.location.hash)window.history.pushState({view,company:activeCompany?.slug||null},'',next);
   }
+  return succeeded;
  };
- function restoreInvestigation(){
+ function restoreInvestigation({moveFocus=false}={}){
   if(!window.fdCatalogLoaded)return;
   const params=new URL(window.location.href).searchParams;
   const slug=params.get('company');
@@ -367,17 +336,17 @@ if(activeCompany)refreshApprovedResearch();
   restoring=true;
   try{
    if(matching&&(view==='profile'||view==='trace')){
-    activeCompany=matching;
+    resetVerifiedProfile();activeCompany=matching;
     const name=document.getElementById('profile-name');if(name)name.textContent=matching.name;
     currentTab='Financial disclosures';
-    document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));
+    syncProfileControls();
     renderProfile();
    }
-   originalNavigate(view);
+   originalNavigate(view,{moveFocus});
   }finally{restoring=false}
  }
  window.fdRestoreDeepLink=restoreInvestigation;
- window.addEventListener('popstate',restoreInvestigation);
+ window.addEventListener('popstate',()=>restoreInvestigation({moveFocus:true}));
  const copy=document.getElementById('trace-copy-link');
  if(copy)copy.addEventListener('click',async()=>{
   if(!activeCompany?.slug){notify('Choose a company first');return}

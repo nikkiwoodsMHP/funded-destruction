@@ -24,7 +24,7 @@ function companySearch() {
     {name:"McDonald's"}, {name:'Nike'}, {name:'Walmart',approved_enforcement_records:1,approved_relationships:2},
   ];
   const context = vm.createContext({
-    companies, $: id => fields[id], renderCompanies: value => actions.push(['render', value]),
+    companies, window:{fdCatalogLoaded:true}, $: id => fields[id], renderCompanies: value => actions.push(['render', value]),
     notify: text => actions.push(['notify',text]), openCompany: name => actions.push(['open',name]),
   });
   vm.runInContext(slice(money,'function matchingCompanies(', 'function renderCompanies('), context);
@@ -85,7 +85,7 @@ test('live catalog replaces static defaults even when every row is unpublished',
  const loader=code.slice(0,code.indexOf('</script>'));
  const companies=[{name:'Static fixture',slug:'static'}];
  const context=vm.createContext({
-  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,
+  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,AbortSignal,
   fetch:async()=>({ok:true,json:async()=>({companies:[
    {name:'Unapproved fixture',slug:'unapproved',approved_records:0,approved_relationships:0}
   ]})}),
@@ -102,7 +102,7 @@ test('live catalog permits a relationship-only company and hides unapproved rows
  const loader=code.slice(0,code.indexOf('</script>'));
  const companies=[{name:'Static fixture',slug:'static'}];
  const context=vm.createContext({
-  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,
+  companies,activeCompany:companies[0],remoteProfile:null,profileRequest:0,AbortSignal,
   fetch:async()=>({ok:true,json:async()=>({companies:[
    {name:'Relationship fixture',slug:'relationship',approved_records:0,approved_relationships:1},
    {name:'Unapproved fixture',slug:'draft',approved_records:0,approved_relationships:0}
