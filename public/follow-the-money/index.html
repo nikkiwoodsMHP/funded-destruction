@@ -281,7 +281,7 @@ document.querySelectorAll('.review-check').forEach(c=>c.addEventListener('change
   const currentSlug=activeCompany?.slug;
   companies.splice(0,companies.length,...normalized);
   activeCompany=companies.find(c=>c.slug===currentSlug)||companies[0]||{slug:'',name:'No approved company'};
-  if(!companies.some(c=>c.slug===currentSlug)){remoteProfile=null;profileRequest++;if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home');}
+  if(!companies.some(c=>c.slug===currentSlug)){remoteProfile=null;profileRequest++;if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home',{moveFocus:false,preserveUrl:true});}
   window.fdCatalogLoaded=true;window.fdCatalogUnavailable=false;
   window.fdRestoreDeepLink?.();
   renderCompanies(document.getElementById('company-search')?.value||'');
@@ -291,7 +291,7 @@ document.querySelectorAll('.review-check').forEach(c=>c.addEventListener('change
   companies.splice(0,companies.length);activeCompany={slug:'',name:'No approved company'};
   remoteProfile=null;profileRequest++;
   window.fdCatalogLoaded=false;window.fdCatalogUnavailable=true;
-  if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home',{moveFocus:false});
+  if(document.getElementById('profile')?.classList.contains('active')||document.getElementById('trace')?.classList.contains('active'))navigate('home',{moveFocus:false,preserveUrl:true});
   renderCompanies(document.getElementById('company-search')?.value||'');renderWatch();
  }
 })();
@@ -345,6 +345,8 @@ document.querySelectorAll('.review-check').forEach(c=>c.addEventListener('change
  const originalNavigate=navigate;
  navigate=function(view,options){
   const succeeded=originalNavigate(view,options);
+  // Automatic fail-closed home view must not discard the requested investigation URL.
+  if(options?.preserveUrl)return succeeded;
   if(succeeded&&!restoring&&recognized.has(view)){
    const next=shareUrl(view,activeCompany?.slug);
    if(next!==window.location.pathname+window.location.search+window.location.hash)window.history.pushState({view,company:activeCompany?.slug||null},'',next);
