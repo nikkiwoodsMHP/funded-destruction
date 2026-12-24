@@ -55,6 +55,29 @@ const approvedCompany = `(EXISTS (
  WHERE r.company_id=c.id AND r.review_status='approved' AND s.status='approved'
 ))`;
 
+// Presentation taxonomy, not new evidence. Classify by the original record type
+// and source, never by amount or description. Unknown types stay unclassified.
+const evidenceGroupSQL = `CASE
+ WHEN f.category='Environmental enforcement' AND s.publisher='U.S. Environmental Protection Agency'
+  AND (s.url LIKE 'https://www.epa.gov/%' OR s.url LIKE 'https://epa.gov/%') THEN 'epa_enforcement'
+ WHEN f.category='Environmental enforcement' THEN 'other_enforcement'
+ WHEN f.category='Environmental settlement / monetary relief' THEN 'settlement_relief'
+ WHEN f.category='Environmental accounting' AND (f.record_type LIKE '% net operating cash outflow'
+  OR f.record_type='Reclamation and remediation payments net') THEN 'environmental_cash'
+ WHEN f.category='Environmental accounting' AND (f.record_type LIKE '% discounted payable'
+  OR f.record_type LIKE '% liability subset' OR f.record_type IN (
+   'Environmental provisions (year-end balance)','Noncurrent reclamation and remediation liabilities',
+   'Current reclamation and remediation liabilities','Total reclamation and remediation liabilities',
+   'Decommissioning and restoration provision (discounted year-end balance)')) THEN 'environmental_liability'
+ WHEN f.category='Environmental accounting' AND f.record_type='Amounts charged against decommissioning and restoration provisions' THEN 'environmental_movement'
+ WHEN f.category='Disclosed commercial relationships' AND f.record_type LIKE '% cash received (stock and premium)' THEN 'investment'
+ WHEN f.category='Disclosed commercial relationships' AND (f.record_type LIKE '% sales attributable to %'
+  OR f.record_type LIKE 'Related-party revenue from %') THEN 'commercial_revenue'
+ WHEN f.category='Disclosed commercial relationships' AND f.record_type LIKE '% revenue uncollected at year end' THEN 'receivable'
+ WHEN f.category='Company financial context' THEN 'company_context'
+ WHEN f.category='Political finance' THEN 'political_finance'
+ ELSE 'other' END`;
+
 async function api(req,env,path,u){
 
 
@@ -87,7 +110,7 @@ async function api(req,env,path,u){
  }
  if(req.method==="GET"&&path==="/api/companies"){
   const q=clean(u.searchParams.get("q"),80);
-  const catalogSQL="SELECT c.slug,c.name,c.sector,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.review_status='approved' AND s.status='approved') AS approved_records,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.category='Environmental enforcement' AND f.review_status='approved' AND s.status='approved') AS approved_enforcement_records,\n (SELECT COUNT(*) FROM relationships r JOIN sources s ON s.id=r.source_id\n WHERE r.company_id=c.id AND r.review_status='approved' AND s.status='approved') AS approved_relationships\n FROM companies c";
+  const catalogSQL=`SELECT c.slug,c.name,c.sector,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.review_status='approved' AND s.status='approved') AS approved_records,\n (SELECT COUNT(*) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.category='Environmental enforcement' AND f.review_status='approved' AND s.status='approved') AS approved_enforcement_records,\n (SELECT COUNT(*) FROM relationships r JOIN sources s ON s.id=r.source_id\n WHERE r.company_id=c.id AND r.review_status='approved' AND s.status='approved') AS approved_relationships,\n (SELECT GROUP_CONCAT(DISTINCT (${evidenceGroupSQL})) FROM financial_records f JOIN sources s ON s.id=f.source_id\n WHERE f.company_id=c.id AND f.review_status='approved' AND s.status='approved') AS evidence_groups\n FROM companies c`;
   const rows=q?await env.FD_DB.prepare(catalogSQL+" WHERE "+approvedCompany+" AND c.name LIKE ? ORDER BY c.name LIMIT 100").bind("%"+q+"%").all():await env.FD_DB.prepare(catalogSQL+" WHERE "+approvedCompany+" ORDER BY c.name LIMIT 100").all();
   return out({companies:rows.results,note:"Listing does not imply misconduct."});
  }
@@ -95,7 +118,7 @@ async function api(req,env,path,u){
  if(req.method==="GET"&&cm){
   const company=await env.FD_DB.prepare("SELECT c.id,c.slug,c.name,c.sector,c.legal_entity_name,c.jurisdiction,c.created_at FROM companies c WHERE c.slug=? AND "+approvedCompany).bind(cm[1]).first();
   if(!company)return err("Company not found",404);
-  const records=await env.FD_DB.prepare("SELECT f.category,f.record_type,f.description,f.recipient_name,f.amount,f.currency,f.period_start,f.period_end,f.evidence_level,s.title AS source_title,s.publisher,s.url AS source_url,s.publication_date FROM financial_records f JOIN sources s ON f.source_id=s.id WHERE f.company_id=? AND f.review_status='approved' AND s.status='approved' ORDER BY f.id DESC LIMIT 200").bind(company.id).all();
+  const records=await env.FD_DB.prepare(`SELECT f.category,f.record_type,(${evidenceGroupSQL}) AS evidence_group,f.description,f.recipient_name,f.amount,f.currency,f.period_start,f.period_end,f.evidence_level,s.title AS source_title,s.publisher,s.url AS source_url,s.publication_date FROM financial_records f JOIN sources s ON f.source_id=s.id WHERE f.company_id=? AND f.review_status='approved' AND s.status='approved' ORDER BY f.id DESC LIMIT 200`).bind(company.id).all();
   const links=await env.FD_DB.prepare("SELECT r.target_name,r.relationship_type,r.description,s.url AS source_url FROM relationships r JOIN sources s ON r.source_id=s.id WHERE r.company_id=? AND r.review_status='approved' AND s.status='approved' LIMIT 200").bind(company.id).all();
   return out({company,records:records.results,relationships:links.results,approved_only:true});
  }
