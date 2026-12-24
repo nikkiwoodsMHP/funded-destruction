@@ -89,6 +89,12 @@ function evidenceGroup(r){
  return Object.prototype.hasOwnProperty.call(evidenceGroupLabels,r.evidence_group)?r.evidence_group:'other';
 }
 function evidenceGroupLabel(group){return Object.prototype.hasOwnProperty.call(evidenceGroupLabels,group)?evidenceGroupLabels[group]:evidenceGroupLabels.other}
+// Display a source category only when it adds information beyond the classification.
+function evidenceCategoryDetail(r){
+ const category=typeof r.category==='string'?r.category.trim():'';
+ const label=evidenceGroupLabel(evidenceGroup(r));
+ return category&&category.toLowerCase()!==label.toLowerCase()?' · '+category:'';
+}
 function evidenceFilterGroup(mode){const key=mode.startsWith('group:')?mode.slice(6):'';return Object.prototype.hasOwnProperty.call(evidenceGroupLabels,key)?key:null}
 function matchingCompanies(query=''){
  const mode=$('company-research-filter')?.value||'all';
@@ -182,7 +188,7 @@ function displayVerifiedRecords(data){
   const relation=currentTab==='Ownership';
   const u=safeSourceUrl(r.source_url||r.url);
   const heading=relation?(r.target_name||'Documented entity'):r.record_type||r.category||'Source record';
-  const context=relation?(r.relationship_type||'Association'):evidenceGroupLabel(evidenceGroup(r))+' · '+(r.category||'Financial context');
+  const context=relation?(r.relationship_type||'Association'):evidenceGroupLabel(evidenceGroup(r))+evidenceCategoryDetail(r);
   const date=relation?'':([r.period_start,r.period_end].filter(Boolean).join(' – ')||'Reporting period unavailable');
   const amount=relation?'':(r.amount===null||r.amount===undefined?'Amount not reported':toMoney(r.amount,r.currency));
   return '<article class="card" style="margin:12px 0"><span class="pill">APPROVED SOURCE</span><h4>'+escapeHtml(heading)+'</h4><p>'+escapeHtml(r.description||'No description provided')+'</p><p style="font-size:13px;color:#586b60">'+escapeHtml(context)+(relation?'':' · '+escapeHtml(date)+' · '+escapeHtml(amount)+(r.recipient_name?' · Recipient / counterparty: '+escapeHtml(r.recipient_name):''))+'</p>'+(u?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(u)+'">Read original source ↗</a>':'<span>Original source unavailable</span>')+'</article>';
@@ -243,7 +249,7 @@ function showTraceEvidence(data,disclosures,links){
   const title=escapeHtml(r.record_type||r.category||'Financial disclosure');
   const amount=r.amount==null?'Not disclosed':traceCurrency(r.amount,r.currency);
   const source=safeSourceUrl(r.source_url);
-  return '<tr><td>'+title+'<br><small><b>'+escapeHtml(evidenceGroupLabel(evidenceGroup(r)))+'</b> · '+escapeHtml(r.category||'Category not supplied')+'<br>'+escapeHtml(r.description||'')+(r.recipient_name?'<br>Recipient / counterparty: '+escapeHtml(r.recipient_name):'')+'</small></td><td>'+escapeHtml(String(amount))+'</td><td>'+escapeHtml([r.period_start,r.period_end].filter(Boolean).join(' – ')||'Not supplied')+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(source)+'">Original source ↗</a></td></tr>';
+  return '<tr><td>'+title+'<br><small><b>'+escapeHtml(evidenceGroupLabel(evidenceGroup(r)))+'</b>'+escapeHtml(evidenceCategoryDetail(r))+'<br>'+escapeHtml(r.description||'')+(r.recipient_name?'<br>Recipient / counterparty: '+escapeHtml(r.recipient_name):'')+'</small></td><td>'+escapeHtml(String(amount))+'</td><td>'+escapeHtml([r.period_start,r.period_end].filter(Boolean).join(' – ')||'Not supplied')+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(source)+'">Original source ↗</a></td></tr>';
  }).join('');
  const linkRows=links.map(r=>'<tr><td>'+escapeHtml(r.name)+'</td><td>'+escapeHtml(r.type)+'</td><td>'+escapeHtml(r.description)+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(r.source)+'">Original source ↗</a></td></tr>').join('');
  const printScope=traceSelectionLabel($('trace-filter').value);
