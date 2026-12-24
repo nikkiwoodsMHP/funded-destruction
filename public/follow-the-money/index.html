@@ -209,7 +209,12 @@ function traceDisclosures(data){
 }
 function showTraceEvidence(data,disclosures,links){
  const el=$('trace-evidence');
- if(!data){el.replaceChildren();el.append(document.createElement('p')).textContent=(profileStatus==='error'||profileStatus==='withdrawn')?profileUnavailableMessage():'Loading approved research…';return}
+ if(!data){
+  const message=document.createElement('p');
+  message.textContent=(profileStatus==='error'||profileStatus==='withdrawn')?profileUnavailableMessage():'Loading approved research…';
+  el.replaceChildren(message);
+  return;
+ }
  const rows=disclosures.map(r=>{
   const title=escapeHtml(r.record_type||r.category||'Financial disclosure');
   const amount=r.amount==null?'Not disclosed':traceCurrency(r.amount,r.currency);
