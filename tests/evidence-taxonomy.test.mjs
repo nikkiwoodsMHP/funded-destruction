@@ -104,3 +104,42 @@ test('relationship-only register and CSV contain no disclosure data',()=>{
  assert.match(h.exported(),/documented_relationship/);assert.doesNotMatch(h.exported(),/financial_disclosure/);
  assert.match(h.fields['trace-evidence'].innerHTML,/Related fixture/);assert.doesNotMatch(h.fields['trace-evidence'].innerHTML,/Fixture 0/);
 });
+
+test('profile and trace show identical classification and source category only once per record',()=>{
+ const h=harness();
+ const cases=[
+  ['company_context','Company financial context'],
+  ['political_finance','Political finance'],
+  ['settlement_relief','Environmental settlement / monetary relief'],
+ ];
+ for(const [group,label] of cases){
+  h.fields['trace-filter'].value='group:'+group;h.eval('renderTrace()');
+  const trace=h.fields['trace-evidence'].innerHTML;
+  assert(!trace.includes(label+'</b> · '+label));
+  assert(trace.includes('<b>'+label+'</b>'));
+  h.context.currentTab='Sources & methodology';h.eval('displayVerifiedRecords(traceData())');
+  assert(!h.fields['profile-panel'].innerHTML.includes(label+' · '+label));
+  assert(h.fields['profile-panel'].innerHTML.includes(label+' · 2025'));
+  h.fields['trace-export'].click();
+  assert(h.exported().includes('"'+group+'","'+label+'"'),'original CSV source category must remain present');
+ }
+});
+
+test('distinct source categories remain visible, including unclassified records',()=>{
+ const h=harness();
+ h.fields['trace-filter'].value='group:epa_enforcement';h.eval('renderTrace()');
+ assert.match(h.fields['trace-evidence'].innerHTML,/<b>U.S. EPA enforcement<\/b> · Environmental enforcement/);
+ assert.match(h.fields['trace-evidence'].innerHTML,/https:\/\/example\.test\/0/);
+ h.fields['trace-filter'].value='group:other';h.eval('renderTrace()');
+ assert.match(h.fields['trace-evidence'].innerHTML,/Other approved records \(unclassified\)<\/b> · Environmental accounting/);
+ assert.match(h.fields['trace-evidence'].innerHTML,/Other approved records \(unclassified\)<\/b> · Disclosed commercial relationships/);
+ h.context.currentTab='Sources & methodology';h.eval('displayVerifiedRecords(traceData())');
+ assert.match(h.fields['profile-panel'].innerHTML,/U.S. EPA enforcement · Environmental enforcement/);
+});
+
+test('category display handles whitespace, case and missing categories without inventing a source category',()=>{
+ const h=harness();
+ assert.equal(h.eval("evidenceCategoryDetail({evidence_group:'company_context',category:' company FINANCIAL context '})"),'');
+ assert.equal(h.eval("evidenceCategoryDetail({evidence_group:'other'})"),'');
+ assert.equal(h.eval("evidenceCategoryDetail({evidence_group:'other',category:'  Environmental accounting '})"),' · Environmental accounting');
+});
