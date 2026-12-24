@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../public/follow-the-money/index.html',import.meta.url),'utf8');
 const cut=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i);return html.slice(i,j)};
-const code=cut('function approvedConnections(data){',"$('trace-filter').addEventListener");
+const code=cut('const evidenceGroupLabels=', 'function matchingCompanies(')+cut('function approvedConnections(data){',"$('trace-filter').addEventListener");
 function harness(status='loading'){
  const children=[]; let value=''; const evidence={
   replaceChildren(...nodes){children.splice(0,children.length,...nodes);value=''},
