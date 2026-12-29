@@ -1,3 +1,4 @@
+import {publicResearchResponse} from "./public-research.js";
 const out=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const err=(message,status=400)=>out({error:message},status);
 const statuses=new Set(["new","screening","verifying","investigating","closed"]);
@@ -157,7 +158,7 @@ async function api(req,env,path,u){
  return err("Not found",404);
  }catch{return err("Database operation unavailable",500)}
 }
-export default {async fetch(req,env){
+async function existingResponse(req,env){
  const u=new URL(req.url),path=u.pathname;
  // Emergency production safeguard: keep the original public site separate from this research prototype.
  if(env.PUBLIC_SITE_LOCKDOWN==="true"){
@@ -175,4 +176,14 @@ export default {async fetch(req,env){
   const r=await env.ASSETS.fetch(req),h=new Headers(r.headers);Object.entries(security).forEach(([k,v])=>h.set(k,v));return new Response(r.body,{status:r.status,headers:h});
  }
  return env.ASSETS.fetch(req);
+}
+export default {async fetch(req,env){
+ const publicResponse=publicResearchResponse(req,env);if(publicResponse)return publicResponse;
+ const response=await existingResponse(req,env);
+ // Explicitly retain preview noindex even for Worker-generated responses.
+ // This is crawler guidance, not authentication; editor access remains enforced above.
+ if(env.PUBLIC_SITE_LOCKDOWN==="true")return response;
+ const headers=new Headers(response.headers);
+ headers.set("X-Robots-Tag","noindex, nofollow");
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
 }};
