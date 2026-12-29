@@ -147,3 +147,16 @@ test('database-free branch preview is noindex, read-only and fail-closed',async(
  assert.equal(page.headers.get('x-robots-tag'),'noindex, nofollow');
  assert.equal((await p('/research-desk/',{},branch)).status,404);
 });
+
+test('database-free branch previews expose no public intake form and require editor authentication',async()=>{
+ const branch={...diskEnv,...config.previews.vars,FD_DB:undefined};
+ const host='https://branch-preview.funded-destruction.fundeddestruction-com.workers.dev';
+ const page=await worker.fetch(new Request(host+'/research-desk/'),branch);
+ assert.equal(page.status,200);
+ assert.doesNotMatch(await page.text(),/<form\b/i);
+ for(const path of ['/editor/','/api/editor/reports']){
+  const response=await worker.fetch(new Request(host+path),branch);
+  assert.equal(response.status,401);
+  assert.equal(response.headers.get('X-Robots-Tag'),'noindex, nofollow');
+ }
+});
