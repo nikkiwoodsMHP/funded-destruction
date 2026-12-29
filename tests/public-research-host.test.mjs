@@ -125,3 +125,25 @@ test('staging retains the verified FD_DB preview database binding while release 
  assert.equal(config.vars.PUBLIC_RESEARCH_RELEASE,'false');
  assert.equal(config.vars.INTAKE_ENABLED,'false');
 });
+
+// Branch previews have their own configuration and no persistent database.
+// Do not inherit the main preview's database or enable a public release.
+test('branch-preview configuration disables public release and intake and has no D1 bindings',()=>{
+ assert.deepEqual(config.previews.vars,{INTAKE_ENABLED:'false',PUBLIC_SITE_LOCKDOWN:'false',PUBLIC_RESEARCH_RELEASE:'false'});
+ assert.deepEqual(config.previews.d1_databases,[]);
+ assert.equal(config.previews.routes,undefined);
+ assert.equal(config.assets.run_worker_first,true);
+});
+test('database-free branch preview is noindex, read-only and fail-closed',async()=>{
+ const branch={...diskEnv,...config.previews.vars,FD_DB:undefined};
+ const host='https://branch-preview.funded-destruction.fundeddestruction-com.workers.dev';
+ const health=await worker.fetch(new Request(host+'/api/health'),branch);
+ assert.equal(health.headers.get('x-robots-tag'),'noindex, nofollow');
+ const h=await health.json();
+ assert.equal(h.database_connected,false);
+ assert.equal(h.intake_enabled,false);
+ const page=await worker.fetch(new Request(host+'/research-desk/'),branch);
+ assert.equal(page.status,200);
+ assert.equal(page.headers.get('x-robots-tag'),'noindex, nofollow');
+ assert.equal((await p('/research-desk/',{},branch)).status,404);
+});

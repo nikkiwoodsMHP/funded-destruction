@@ -18,5 +18,13 @@
       "database_name": "funded-destruction-preview",
       "database_id": "dde18b03-e448-4a00-abfd-b702fe024a6d"
     }
-  ]
+  ],
+  "previews": {
+    "vars": {
+      "INTAKE_ENABLED": "false",
+      "PUBLIC_SITE_LOCKDOWN": "false",
+      "PUBLIC_RESEARCH_RELEASE": "false"
+    },
+    "d1_databases": []
+  }
 }
